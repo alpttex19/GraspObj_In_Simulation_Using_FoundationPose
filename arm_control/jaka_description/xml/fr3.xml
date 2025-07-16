@@ -1,0 +1,53 @@
+<mujoco model="FR3MT_urdf">
+  <compiler angle="radian"/>
+  <compiler meshdir="../meshes/" texturedir="textures/"/>
+
+  <asset>
+    <mesh name="link_f_0" content_type="model/stl" file="link_f_0.STL"/>
+    <mesh name="link_f_1" content_type="model/stl" file="link_f_1.STL"/>
+    <mesh name="link_f_2" content_type="model/stl" file="link_f_2.STL"/>
+    <mesh name="link_f_3" content_type="model/stl" file="link_f_3.STL"/>
+    <mesh name="link_f_4" content_type="model/stl" file="link_f_4.STL"/>
+    <mesh name="link_f_5" content_type="model/stl" file="link_f_5.STL"/>
+    <mesh name="link_f_6" content_type="model/stl" file="link_f_6.STL"/>
+    <mesh name="link_f_7" content_type="model/stl" file="link_f_7.STL"/>
+  </asset>
+
+  <worldbody>
+    <geom pos="0.2 0.55 0.517" quat="1 0 0 0" type="mesh" rgba="1 1 1 1" mesh="link_f_0"/>
+    <geom pos="0.200111 0.548951 0.527" quat="1 0 0 0" type="mesh" rgba="1 1 1 1" mesh="link_f_1"/>
+    <body name="link_f_2" pos="0.2 0.55 0.603" quat="0.993882 0.11043 -0.000211569 0.00190411">
+      <inertial pos="-0.0040487 0.012907 0.057364" quat="0.700839 -0.0942242 0.0618927 0.704355" mass="0.81446" diaginertia="0.00136251 0.00130027 0.000936073"/>
+      <joint name="joint_f_2" pos="0 0 0" axis="0 0 1" range="-1.6 1.6" actuatorfrcrange="-20 20" damping="0.1" frictionloss="10"/>
+      <geom type="mesh" rgba="1 1 1 1" mesh="link_f_2"/>
+      <body name="link_f_3" pos="-0.049946 0.013983 0.062189" quat="0.552398 0.441534 -0.551915 -0.441921">
+        <inertial pos="-5.1525e-07 0.14 0.060209" quat="0.707107 0.707107 -7.22022e-06 -1.41656e-05" mass="2.2891" diaginertia="0.0048227 0.0039713 0.0029919"/>
+        <joint name="joint_f_3" pos="0 0 0" axis="0 0 -1" range="-1.6 1.6" actuatorfrcrange="-20 20" damping="0.1" frictionloss="10"/>
+        <geom type="mesh" rgba="1 1 1 1" mesh="link_f_3"/>
+        <body name="link_f_4" pos="0 0.28 0" quat="-2.59734e-06 0.707105 -0.707108 2.59735e-06">
+          <inertial pos="-0.12698 -1.1288e-06 0.04429" quat="0.456392 0.540109 0.540101 0.456376" mass="1.505" diaginertia="0.0021958 0.00193945 0.00141335"/>
+          <joint name="joint_f_4" pos="0 0 0" axis="0 0 1" range="-1.6 1.6" actuatorfrcrange="-20 20" damping="0.1" frictionloss="10"/>
+          <geom type="mesh" rgba="1 1 1 1" mesh="link_f_4"/>
+          <body name="link_f_5" pos="-0.24 0 -0.0068" quat="1.34924e-11 3.67321e-06 -1 -3.67321e-06">
+            <inertial pos="0.0045835 2.5116e-07 0.041137" quat="0.513247 0.486382 0.486228 0.513413" mass="0.57329" diaginertia="0.00075771 0.000719539 0.000524571"/>
+            <joint name="joint_f_5" pos="0 0 0" axis="0 0 -1" range="-1.6 1.6" actuatorfrcrange="-20 20" damping="0.1" frictionloss="10"/>
+            <geom type="mesh" rgba="1 1 1 1" mesh="link_f_5"/>
+            <body name="link_f_6" pos="0.0568 0 0.045" quat="0.499015 -0.500981 0.499019 -0.500981">
+              <inertial pos="6.1654e-06 -0.0014483 0.040997" quat="0.715413 0.698699 0.0012034 0.00158311" mass="0.54762" diaginertia="0.000678913 0.000640925 0.000507173"/>
+              <joint name="joint_f_6" pos="0 0 0" axis="0 0 1" range="-1.6 1.6" actuatorfrcrange="-20 20" damping="0.1" frictionloss="10"/>
+              <geom type="mesh" rgba="1 1 1 1" mesh="link_f_6"/>
+              <body name="link_f_7" pos="0.00022307 -0.0568 0.045" quat="0.707105 0.707108 0 0">
+                <inertial pos="-0.00010895 -0.010605 0.030567" quat="0.501185 0.499576 -0.498601 0.500634" mass="0.29275" diaginertia="0.000240171 0.00015903 0.000152509"/>
+                <joint name="joint_f_7" pos="0 0 0" axis="0 0 -1" range="-1.6 1.6" actuatorfrcrange="-20 20" damping="0.1" frictionloss="10"/>
+                <geom type="mesh" rgba="1 1 1 1" mesh="link_f_7"/>
+                <!-- the camera on the end point of arm-->
+                <camera name="eye" pos="0 -0.05 0.05" euler="1.57075 3.1415 0" fovy="72.5376526571421"/>
+                <site name="endpoint" pos='0 0 0' quat="0.5 -0.5 0.5 0.5" size='0.001' type='sphere'/> 
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+  </worldbody>
+</mujoco>

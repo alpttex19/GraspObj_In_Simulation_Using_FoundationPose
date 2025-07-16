@@ -48,7 +48,7 @@ def save_camera_image(model, data, camera_name, save_folder, frame_count):
 
         # 保存图像
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S_%f")[:-3]  # 精确到毫秒
-        filename = f"{save_folder}/frame_{frame_count:06d}_{timestamp}.jpg"
+        filename = os.path.join(save_folder, f"frame_{frame_count:06d}_{timestamp}.jpg")
         cv2.imwrite(filename, image_bgr)
 
         print(f"Saved image: {filename}")
@@ -214,7 +214,7 @@ def camera_capture_thread(model, data, camera_name, save_folder, is_running_flag
 # 主程序
 def main():
     # Load the model
-    model = mujoco.MjModel.from_xml_path("main.xml")
+    model = mujoco.MjModel.from_xml_path("./jaka_description_mj/main.xml")
     data = mujoco.MjData(model)
 
     # 获取执行器名称
