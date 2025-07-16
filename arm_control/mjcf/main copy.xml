@@ -1,0 +1,874 @@
+<mujoco model="fly_jaka_arm">
+	<option integrator="implicit" solver="Newton" />
+	<compiler angle="radian" meshdir="../meshes/" texturedir="../textures/"/>
+	<compiler meshdir="meshes/" texturedir="textures/"/>
+	<compiler inertiafromgeom="auto" angle="radian" autolimits="true" balanceinertia="true"/>
+	<option timestep='0.001' iterations='200' solver='Newton' integrator="implicit" gravity='0 0 -9.81' cone="elliptic" tolerance="1e-10"/>
+	<statistic extent="3.5"/>
+	<visual>
+		<global offwidth="640" offheight="480"/>
+		<map fogstart="1.5" fogend="5" force="0.1" znear="0.01" shadowclip="2"/>
+		<quality shadowsize="4096" offsamples="4"/>
+	</visual>
+	<contact>
+		<!-- <exclude body1='arm_base' body2='link2'/> -->
+		<exclude body1="fr3" body2="link_f_2"/>
+		<exclude body1="fr3" body2="link_f_3"/>
+		<exclude body1="fr3" body2="link_f_4"/>
+		<exclude body1="fr3" body2="link_f_5"/>
+		<exclude body1="fr3" body2="link_f_6"/>
+		<exclude body1="fr3" body2="link_f_7"/>
+		<exclude body1="link_f_2" body2="link_f_3"/>
+		<exclude body1="link_f_2" body2="link_f_4"/>
+		<exclude body1="link_f_2" body2="link_f_5"/>
+		<exclude body1="link_f_2" body2="link_f_6"/>
+		<exclude body1="link_f_2" body2="link_f_7"/>
+		<exclude body1="link_f_3" body2="link_f_4"/>
+		<exclude body1="link_f_3" body2="link_f_5"/>
+		<exclude body1="link_f_3" body2="link_f_6"/>
+		<exclude body1="link_f_3" body2="link_f_7"/>
+		<exclude body1="link_f_4" body2="link_f_5"/>
+		<exclude body1="link_f_4" body2="link_f_6"/>
+		<exclude body1="link_f_4" body2="link_f_7"/>
+		<exclude body1="link_f_5" body2="link_f_6"/>
+		<exclude body1="link_f_5" body2="link_f_7"/>
+		<exclude body1="link_f_6" body2="link_f_7"/>
+		<exclude body1="link_f_7" body2="right_hand_base"/>
+		<exclude body1="right_hand_base" body2="r_f_link1_1"/>
+		<exclude body1="right_hand_base" body2="r_f_link1_2"/>
+		<exclude body1="right_hand_base" body2="r_f_link1_3"/>
+		<exclude body1="right_hand_base" body2="r_f_link1_4"/>
+		<exclude body1="right_hand_base" body2="r_f_link2_1"/>
+		<exclude body1="right_hand_base" body2="r_f_link2_2"/>
+		<exclude body1="right_hand_base" body2="r_f_link2_3"/>
+		<exclude body1="right_hand_base" body2="r_f_link2_4"/>
+		<exclude body1="right_hand_base" body2="r_f_link3_1"/>
+		<exclude body1="right_hand_base" body2="r_f_link3_2"/>
+		<exclude body1="right_hand_base" body2="r_f_link3_3"/>
+		<exclude body1="right_hand_base" body2="r_f_link3_4"/>
+		<exclude body1="right_hand_base" body2="r_f_link4_1"/>
+		<exclude body1="right_hand_base" body2="r_f_link4_2"/>
+		<exclude body1="right_hand_base" body2="r_f_link4_3"/>
+		<exclude body1="right_hand_base" body2="r_f_link4_4"/>
+		<exclude body1="right_hand_base" body2="r_f_link5_1"/>
+		<exclude body1="right_hand_base" body2="r_f_link5_2"/>
+		<exclude body1="right_hand_base" body2="r_f_link5_3"/>
+		<exclude body1="right_hand_base" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link1_2"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link1_3"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link1_4"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link2_1"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link2_2"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link2_3"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link2_4"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link3_1"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link3_2"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link3_3"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link3_4"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link4_1"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link4_2"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link4_4"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link1_1" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link1_3"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link1_4"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link2_1"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link2_2"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link2_3"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link2_4"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link3_1"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link3_2"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link3_3"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link3_4"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link4_1"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link4_2"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link4_4"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link1_2" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link1_4"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link2_1"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link2_2"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link2_3"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link2_4"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link3_1"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link3_2"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link3_3"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link3_4"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link4_1"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link4_2"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link4_4"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link1_3" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link1_4" body2="r_f_link2_1"/>
+		<exclude body1="r_f_link1_4" body2="r_f_link2_2"/>
+		<exclude body1="r_f_link1_4" body2="r_f_link2_3"/>
+		<exclude body1="r_f_link1_4" body2="r_f_link3_1"/>
+		<exclude body1="r_f_link1_4" body2="r_f_link3_2"/>
+		<exclude body1="r_f_link1_4" body2="r_f_link3_3"/>
+		<exclude body1="r_f_link1_4" body2="r_f_link4_1"/>
+		<exclude body1="r_f_link1_4" body2="r_f_link4_2"/>
+		<exclude body1="r_f_link1_4" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link1_4" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link1_4" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link1_4" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link2_2"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link2_3"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link2_4"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link3_1"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link3_2"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link3_3"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link3_4"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link4_1"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link4_2"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link4_4"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link2_1" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link2_3"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link2_4"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link3_1"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link3_2"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link3_3"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link3_4"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link4_1"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link4_2"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link4_4"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link2_2" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link2_3" body2="r_f_link2_4"/>
+		<exclude body1="r_f_link2_3" body2="r_f_link3_1"/>
+		<exclude body1="r_f_link2_3" body2="r_f_link3_2"/>
+		<exclude body1="r_f_link2_3" body2="r_f_link3_3"/>
+		<exclude body1="r_f_link2_3" body2="r_f_link3_4"/>
+		<exclude body1="r_f_link2_3" body2="r_f_link4_1"/>
+		<exclude body1="r_f_link2_3" body2="r_f_link4_2"/>
+		<exclude body1="r_f_link2_3" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link2_3" body2="r_f_link4_4"/>
+		<exclude body1="r_f_link2_3" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link2_3" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link2_3" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link2_3" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link2_4" body2="r_f_link3_1"/>
+		<exclude body1="r_f_link2_4" body2="r_f_link3_2"/>
+		<exclude body1="r_f_link2_4" body2="r_f_link3_3"/>
+		<exclude body1="r_f_link2_4" body2="r_f_link4_1"/>
+		<exclude body1="r_f_link2_4" body2="r_f_link4_2"/>
+		<exclude body1="r_f_link2_4" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link2_4" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link2_4" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link2_4" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link3_1" body2="r_f_link3_2"/>
+		<exclude body1="r_f_link3_1" body2="r_f_link3_3"/>
+		<exclude body1="r_f_link3_1" body2="r_f_link3_4"/>
+		<exclude body1="r_f_link3_1" body2="r_f_link4_1"/>
+		<exclude body1="r_f_link3_1" body2="r_f_link4_2"/>
+		<exclude body1="r_f_link3_1" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link3_1" body2="r_f_link4_4"/>
+		<exclude body1="r_f_link3_1" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link3_1" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link3_1" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link3_1" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link3_2" body2="r_f_link3_3"/>
+		<exclude body1="r_f_link3_2" body2="r_f_link3_4"/>
+		<exclude body1="r_f_link3_2" body2="r_f_link4_1"/>
+		<exclude body1="r_f_link3_2" body2="r_f_link4_2"/>
+		<exclude body1="r_f_link3_2" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link3_2" body2="r_f_link4_4"/>
+		<exclude body1="r_f_link3_2" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link3_2" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link3_2" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link3_2" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link3_3" body2="r_f_link3_4"/>
+		<exclude body1="r_f_link3_3" body2="r_f_link4_1"/>
+		<exclude body1="r_f_link3_3" body2="r_f_link4_2"/>
+		<exclude body1="r_f_link3_3" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link3_3" body2="r_f_link4_4"/>
+		<exclude body1="r_f_link3_3" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link3_3" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link3_3" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link3_3" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link3_4" body2="r_f_link4_1"/>
+		<exclude body1="r_f_link3_4" body2="r_f_link4_2"/>
+		<exclude body1="r_f_link3_4" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link3_4" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link3_4" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link3_4" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link4_1" body2="r_f_link4_2"/>
+		<exclude body1="r_f_link4_1" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link4_1" body2="r_f_link4_4"/>
+		<exclude body1="r_f_link4_1" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link4_1" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link4_1" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link4_1" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link4_2" body2="r_f_link4_3"/>
+		<exclude body1="r_f_link4_2" body2="r_f_link4_4"/>
+		<exclude body1="r_f_link4_2" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link4_2" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link4_2" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link4_2" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link4_3" body2="r_f_link4_4"/>
+		<exclude body1="r_f_link4_3" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link4_3" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link4_3" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link4_3" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link4_4" body2="r_f_link5_1"/>
+		<exclude body1="r_f_link4_4" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link4_4" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link5_1" body2="r_f_link5_2"/>
+		<exclude body1="r_f_link5_1" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link5_1" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link5_2" body2="r_f_link5_3"/>
+		<exclude body1="r_f_link5_2" body2="r_f_link5_4"/>
+		<exclude body1="r_f_link5_3" body2="r_f_link5_4"/>
+	</contact>
+	<default>
+		<default class="visual">
+			<geom group="2" type="mesh" contype="0" conaffinity="0"/>
+		</default>
+		<default class='arm'>
+			<default class='joint1'>
+				<joint axis='0.000841 0.219508 0.97561' range="-3.052 3.052" actuatorfrcrange="-1000 1000" damping="10" frictionloss='500' />
+				<position ctrlrange="-3.052 3.052"/>
+			</default>
+			<default class='joint2'>
+				<joint axis='0.00393   0.000014 -0.999992' range="-4.622 1.482" actuatorfrcrange="-10000000 10000000" damping="10" frictionloss='500' />
+				<position ctrlrange="-4.622 1.482" />
+			</default>
+			<default class='joint3'>
+				<joint axis='-0.000014 -0.003922  0.999992' range='-2.616 2.616' actuatorfrcrange="-10000000 1000000" damping="10" frictionloss='500' />
+				<position ctrlrange='-2.616 2.616'/>
+			</default>
+			<default class='joint4'>
+				<joint axis='0.000014  -0.003915  -0.999992' range="-4.622 1.482" actuatorfrcrange="-10000 10000" damping="10" frictionloss='500' />
+				<position ctrlrange="-4.622 1.482"/>
+			</default>
+			<default class='joint5'>
+				<joint axis='-0.000016 -0.000018  1.      ' range="-3.052 3.052" actuatorfrcrange="-10000 10000" damping="10" frictionloss='500' />
+				<position ctrlrange="-3.052 3.052"/>
+			</default>
+			<default class='joint6'>
+				<joint axis='-0.000014 0.000014  -1.      ' range="-3.052 3.052" actuatorfrcrange="-10000 10000" damping="10" frictionloss='500' />
+				<position ctrlrange="-3.052 3.052"/>
+			</default>
+		</default>
+		<default class="obj_visual">
+			<geom group="2" type="mesh" contype="0" conaffinity="0"/>
+		</default>
+		<default class="obj_collision">
+			<geom condim="3" solref="0.01 0.9" solimp="0.99 0.99 0.001" friction="3. 2. 2."/>
+		</default>
+		<default class="arm_dam_fri">
+			<joint damping="0.6" frictionloss="0.6"/>
+		</default>
+		<default class="fig_dam_fri">
+			<joint damping="0.3" frictionloss="0.3"/>
+		</default>
+		<default class="black">
+			<geom rgba="0.3 0.3 0.3 1"/>
+		</default>
+		<default class="grey">
+			<geom rgba="0.9 0.9 0.9 1"/>
+		</default>
+		<default class="white">
+			<geom rgba="0.9 0.9 0.9 1"/>
+		</default>
+		<default class="red">
+			<geom rgba="1 0 0 1"/>
+		</default>
+		<default class="transparent">
+			<geom rgba="0.3 0.3 0.3 0.3"/>
+		</default>
+		<default class="green">
+			<geom rgba="0.0 1.0 0.0 1.0"/>
+		</default>
+		<default class="blue">
+			<geom rgba="0.0 0.0 1.0 1.0"/>
+		</default>
+		<default class="yellow">
+			<geom rgba="1.0 1.0 0.0 1.0"/>
+		</default>
+		<default class="cyan">
+			<geom rgba="0.0 1.0 1.0 1.0"/>
+		</default>
+		<default class="magenta">
+			<geom rgba="1.0 0.0 1.0 1.0"/>
+		</default>
+		<default class="orange">
+			<geom rgba="1.0 0.647 0.0 1.0"/>
+		</default>
+		<default class="purple">
+			<geom rgba="0.502 0.0 0.502 1.0"/>
+		</default>
+		<default class="pink">
+			<geom rgba="1.0 0.753 0.796 1.0"/>
+		</default>
+		<joint damping="0.1"/>
+		<!-- <geom condim="3" solref="0.02 1" solimp="0.9 0.95 0.001" contype="0" conaffinity="0"/> -->
+		<!-- <geom friction="3.0 2 2" solref=".01 0.9" solimp="0.9 0.999 0.005"/> -->
+		<geom solref=".01 0.9" solimp="0.9 0.999 0.005"/>
+		<default class='scene'>
+			<geom contype="0" conaffinity="0"/>
+		</default>
+	</default>
+	<asset>
+		<mesh name="link_f_0" file="fr3/link_f_0.STL" />
+		<mesh name="link_f_1" file="fr3/link_f_1.STL" />
+		<mesh name="link_f_2" file="fr3/link_f_2.STL" />
+		<mesh name="link_f_3" file="fr3/link_f_3.STL" />
+		<mesh name="link_f_4" file="fr3/link_f_4.STL" />
+		<mesh name="link_f_5" file="fr3/link_f_5.STL" />
+		<mesh name="link_f_6" file="fr3/link_f_6.STL" />
+		<mesh name="link_f_7" file="fr3/link_f_7.STL" />
+		<mesh name="right_hand_base" file="fr3/dexhand021_right_simplified/right_hand_base.STL"/>
+		<mesh name="r_f_link1_1" file="fr3/dexhand021_right_simplified/r_f_link1_1.STL"/>
+		<mesh name="r_f_link1_2" file="fr3/dexhand021_right_simplified/r_f_link1_2.STL"/>
+		<mesh name="r_f_link1_3" file="fr3/dexhand021_right_simplified/r_f_link1_3.STL"/>
+		<mesh name="r_f_link1_4" file="fr3/dexhand021_right_simplified/r_f_link1_4.STL"/>
+		<mesh name="r_f_link2_1" file="fr3/dexhand021_right_simplified/r_f_link2_1.STL"/>
+		<mesh name="r_f_link2_2" file="fr3/dexhand021_right_simplified/r_f_link2_2.STL"/>
+		<mesh name="r_f_link2_3" file="fr3/dexhand021_right_simplified/r_f_link2_3.STL"/>
+		<mesh name="r_f_link2_4" file="fr3/dexhand021_right_simplified/r_f_link2_4.STL"/>
+		<mesh name="r_f_link3_1" file="fr3/dexhand021_right_simplified/r_f_link3_1.STL"/>
+		<mesh name="r_f_link3_2" file="fr3/dexhand021_right_simplified/r_f_link3_2.STL"/>
+		<mesh name="r_f_link3_3" file="fr3/dexhand021_right_simplified/r_f_link3_3.STL"/>
+		<mesh name="r_f_link3_4" file="fr3/dexhand021_right_simplified/r_f_link3_4.STL"/>
+		<mesh name="r_f_link4_1" file="fr3/dexhand021_right_simplified/r_f_link4_1.STL"/>
+		<mesh name="r_f_link4_2" file="fr3/dexhand021_right_simplified/r_f_link4_2.STL"/>
+		<mesh name="r_f_link4_3" file="fr3/dexhand021_right_simplified/r_f_link4_3.STL"/>
+		<mesh name="r_f_link4_4" file="fr3/dexhand021_right_simplified/r_f_link4_4.STL"/>
+		<mesh name="r_f_link5_1" file="fr3/dexhand021_right_simplified/r_f_link5_1.STL"/>
+		<mesh name="r_f_link5_2" file="fr3/dexhand021_right_simplified/r_f_link5_2.STL"/>
+		<mesh name="r_f_link5_3" file="fr3/dexhand021_right_simplified/r_f_link5_3.STL"/>
+		<mesh name="r_f_link5_4" file="fr3/dexhand021_right_simplified/r_f_link5_4.STL"/>
+		<mesh name="base_0" file="fr3_scene/base_0.STL" />
+		<mesh name="link_1" file="fr3_scene/link_1.STL" />
+		<mesh name="link_1_1" file="fr3_scene/link_1_1.STL" />
+		<mesh name="link_1_1_1" file="fr3_scene/link_1_1_1.STL" />
+		<mesh name="link_1_1_21" file="fr3_scene/link_1_1_21.STL" />
+		<mesh name="link_1_1_22" file="fr3_scene/link_1_1_22.STL" />
+		<mesh name="link_2" file="fr3_scene/link_2.STL" />
+		<mesh name="link_2_11" file="fr3_scene/link_2_11.STL" />
+		<mesh name="link_2_12" file="fr3_scene/link_2_12.STL" />
+		<mesh name="link_3" file="fr3_scene/link_3.STL" />
+		<mesh name="link_4" file="fr3_scene/link_4.STL" />
+		<mesh name="base_link" file="fr3_scene/base_link.STL"/>
+		<mesh name="fly_link1" file="fr3_scene/fly_link1.STL"/>
+		<mesh name="fly_link2" file="fr3_scene/fly_link2.STL"/>
+		<mesh name="rotation_link1" file="fr3_scene/rotation_link1.STL"/>
+		<mesh name="rotation_link2" file="fr3_scene/rotation_link2.STL"/>
+		<mesh name="battery_link1" file="fr3_scene/battery_link1.STL"/>
+		<mesh name="battery_link2" file="fr3_scene/battery_link2.STL"/>
+		<mesh name="push_link1" file="fr3_scene/push_link1.STL"/>
+		<mesh name="battery_link_0" file="fr3_scene/battery_link_0.STL"/>
+		<mesh name="drone" file="fr3_scene/wrj.STL"/>
+		<mesh name="support_drone" file="fr3_scene/support_drone.STL"/>
+		<mesh name="wrj_part_0" file="fr3_scene/wrj/part_0.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_1" file="fr3_scene/wrj/part_1.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_2" file="fr3_scene/wrj/part_2.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_3" file="fr3_scene/wrj/part_3.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_4" file="fr3_scene/wrj/part_4.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_5" file="fr3_scene/wrj/part_5.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_6" file="fr3_scene/wrj/part_6.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_7" file="fr3_scene/wrj/part_7.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_8" file="fr3_scene/wrj/part_8.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_9" file="fr3_scene/wrj/part_9.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_10" file="fr3_scene/wrj/part_10.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_11" file="fr3_scene/wrj/part_11.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_12" file="fr3_scene/wrj/part_12.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_13" file="fr3_scene/wrj/part_13.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_14" file="fr3_scene/wrj/part_14.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_15" file="fr3_scene/wrj/part_15.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_16" file="fr3_scene/wrj/part_16.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_17" file="fr3_scene/wrj/part_17.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_18" file="fr3_scene/wrj/part_18.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_19" file="fr3_scene/wrj/part_19.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_20" file="fr3_scene/wrj/part_20.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_21" file="fr3_scene/wrj/part_21.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_22" file="fr3_scene/wrj/part_22.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_23" file="fr3_scene/wrj/part_23.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_24" file="fr3_scene/wrj/part_24.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_25" file="fr3_scene/wrj/part_25.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_26" file="fr3_scene/wrj/part_26.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_27" file="fr3_scene/wrj/part_27.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_28" file="fr3_scene/wrj/part_28.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_29" file="fr3_scene/wrj/part_29.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_30" file="fr3_scene/wrj/part_30.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_31" file="fr3_scene/wrj/part_31.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_32" file="fr3_scene/wrj/part_32.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_33" file="fr3_scene/wrj/part_33.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_34" file="fr3_scene/wrj/part_34.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_35" file="fr3_scene/wrj/part_35.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_36" file="fr3_scene/wrj/part_36.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_37" file="fr3_scene/wrj/part_37.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_38" file="fr3_scene/wrj/part_38.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_39" file="fr3_scene/wrj/part_39.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_40" file="fr3_scene/wrj/part_40.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_41" file="fr3_scene/wrj/part_41.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_42" file="fr3_scene/wrj/part_42.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_43" file="fr3_scene/wrj/part_43.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_44" file="fr3_scene/wrj/part_44.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_45" file="fr3_scene/wrj/part_45.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_46" file="fr3_scene/wrj/part_46.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_47" file="fr3_scene/wrj/part_47.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_48" file="fr3_scene/wrj/part_48.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_49" file="fr3_scene/wrj/part_49.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_50" file="fr3_scene/wrj/part_50.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_51" file="fr3_scene/wrj/part_51.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_52" file="fr3_scene/wrj/part_52.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_53" file="fr3_scene/wrj/part_53.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_54" file="fr3_scene/wrj/part_54.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_55" file="fr3_scene/wrj/part_55.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_56" file="fr3_scene/wrj/part_56.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_57" file="fr3_scene/wrj/part_57.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_58" file="fr3_scene/wrj/part_58.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_59" file="fr3_scene/wrj/part_59.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_60" file="fr3_scene/wrj/part_60.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_61" file="fr3_scene/wrj/part_61.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_62" file="fr3_scene/wrj/part_62.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_63" file="fr3_scene/wrj/part_63.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_64" file="fr3_scene/wrj/part_64.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_65" file="fr3_scene/wrj/part_65.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_66" file="fr3_scene/wrj/part_66.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_67" file="fr3_scene/wrj/part_67.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_68" file="fr3_scene/wrj/part_68.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_69" file="fr3_scene/wrj/part_69.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_70" file="fr3_scene/wrj/part_70.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_71" file="fr3_scene/wrj/part_71.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_72" file="fr3_scene/wrj/part_72.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_73" file="fr3_scene/wrj/part_73.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_74" file="fr3_scene/wrj/part_74.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_75" file="fr3_scene/wrj/part_75.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_76" file="fr3_scene/wrj/part_76.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_77" file="fr3_scene/wrj/part_77.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_78" file="fr3_scene/wrj/part_78.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_79" file="fr3_scene/wrj/part_79.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_80" file="fr3_scene/wrj/part_80.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_81" file="fr3_scene/wrj/part_81.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_82" file="fr3_scene/wrj/part_82.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_83" file="fr3_scene/wrj/part_83.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_84" file="fr3_scene/wrj/part_84.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_85" file="fr3_scene/wrj/part_85.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_86" file="fr3_scene/wrj/part_86.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_87" file="fr3_scene/wrj/part_87.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_88" file="fr3_scene/wrj/part_88.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_89" file="fr3_scene/wrj/part_89.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_90" file="fr3_scene/wrj/part_90.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_91" file="fr3_scene/wrj/part_91.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_92" file="fr3_scene/wrj/part_92.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_93" file="fr3_scene/wrj/part_93.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_94" file="fr3_scene/wrj/part_94.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_95" file="fr3_scene/wrj/part_95.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_96" file="fr3_scene/wrj/part_96.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_97" file="fr3_scene/wrj/part_97.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_98" file="fr3_scene/wrj/part_98.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_99" file="fr3_scene/wrj/part_99.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_100" file="fr3_scene/wrj/part_100.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_101" file="fr3_scene/wrj/part_101.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_102" file="fr3_scene/wrj/part_102.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_103" file="fr3_scene/wrj/part_103.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_104" file="fr3_scene/wrj/part_104.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_105" file="fr3_scene/wrj/part_105.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_106" file="fr3_scene/wrj/part_106.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_107" file="fr3_scene/wrj/part_107.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_108" file="fr3_scene/wrj/part_108.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_109" file="fr3_scene/wrj/part_109.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_110" file="fr3_scene/wrj/part_110.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_111" file="fr3_scene/wrj/part_111.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_112" file="fr3_scene/wrj/part_112.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_113" file="fr3_scene/wrj/part_113.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_114" file="fr3_scene/wrj/part_114.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_115" file="fr3_scene/wrj/part_115.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_116" file="fr3_scene/wrj/part_116.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_117" file="fr3_scene/wrj/part_117.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_118" file="fr3_scene/wrj/part_118.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_119" file="fr3_scene/wrj/part_119.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_120" file="fr3_scene/wrj/part_120.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_121" file="fr3_scene/wrj/part_121.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_122" file="fr3_scene/wrj/part_122.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_123" file="fr3_scene/wrj/part_123.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_124" file="fr3_scene/wrj/part_124.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_125" file="fr3_scene/wrj/part_125.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_126" file="fr3_scene/wrj/part_126.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_127" file="fr3_scene/wrj/part_127.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_128" file="fr3_scene/wrj/part_128.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_129" file="fr3_scene/wrj/part_129.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_130" file="fr3_scene/wrj/part_130.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_131" file="fr3_scene/wrj/part_131.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_132" file="fr3_scene/wrj/part_132.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_133" file="fr3_scene/wrj/part_133.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_134" file="fr3_scene/wrj/part_134.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_135" file="fr3_scene/wrj/part_135.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_136" file="fr3_scene/wrj/part_136.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_137" file="fr3_scene/wrj/part_137.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_138" file="fr3_scene/wrj/part_138.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_139" file="fr3_scene/wrj/part_139.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_140" file="fr3_scene/wrj/part_140.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_141" file="fr3_scene/wrj/part_141.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_142" file="fr3_scene/wrj/part_142.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_143" file="fr3_scene/wrj/part_143.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_144" file="fr3_scene/wrj/part_144.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_145" file="fr3_scene/wrj/part_145.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_146" file="fr3_scene/wrj/part_146.obj" scale="1 1 1"/>
+		<mesh name="wrj_part_147" file="fr3_scene/wrj/part_147.obj" scale="1 1 1"/>
+		<mesh name="wall" file="fr3_scene/robohive_scenes/scene_sim/meshes/highwindow.stl" scale="1 1 1"/>
+		<mesh name="skyline" file="fr3_scene/robohive_scenes/scene_sim/meshes/skyline.stl" scale="2.2 2.2 1"/>
+		<mesh name="dex_logo" file="fr3_scene/robohive_scenes/scene_sim/meshes/logo.obj" scale="0.01 0.01 0.01"/>
+		<material name="whitearm_mat" rgba="1 1 1 1" specular="0.0" shininess="0.0" reflectance="0.0" emission="0.3"/>
+		<texture name="skybox" type="skybox" gridsize="3 4" gridlayout=".U..LFRB.D.." file="stormy.png"/>
+		<texture name="texplane" type="2d" height="1" width="1" file="white_marble_tile2.png"/>
+		<texture name="texwindow" type="2d" height="1" width="1" file="windows0.png"/>
+		<material name="MatPlane" reflectance="0.01" texture="texplane" texrepeat="4 4" texuniform="true"/>
+		<material name="MatMetal" reflectance="0" specular=".2" emission=".01" rgba=".31 .3 .3 1"/>
+		<material name="MatGlass" reflectance="1" specular=".4" emission=".25" rgba=".6 .6 .65 .1"/>
+		<material name="MatWindow" reflectance="0" texture="texwindow" texrepeat="1 1" texuniform="true" rgba="1 0 0 1"/>
+	</asset>
+	<worldbody>
+		<light name="left_light" directional="false" diffuse=".4 .35 .3" specular="0.4 0.35 0.3" pos="-4 -4 7" dir="1 1 -1"/>
+		<light name="right_light" directional="false" diffuse=".4 .35 .3" specular="0.4 0.35 0.3" pos="4 -4 7" dir="-1 1 -1"/>
+		<light name="front_light" directional="false" diffuse=".4 .35 .3" specular="0.4 0.35 0.3" pos="0 4 7" dir="0 -1 -1"/>
+		<!-- floor, roof and outside -->
+		<geom class='scene' name="skyline" mesh="skyline" pos="0 0 -3" type="mesh" rgba=".3 .3 .27 1" euler="0 0 0" material="MatWindow"/>
+		<geom class='scene' name="floor" pos="0 0 0.0001" size="12 12 .1" conaffinity="1" contype="1" type="plane" material="MatPlane" condim="3"/>
+		<geom class='scene' name="roof" type="plane" pos="0 0 8" size="12 12 .2" material="MatMetal" euler="3.14 0 0" contype="0" conaffinity="0"/>
+		<!--DexRobot Logo-->
+		<body name="dex_logo" pos="0 0 3" euler="1.57 1 0.">
+			<geom pos="8 0 -13" name="dex_logo" type="mesh" mesh="dex_logo" conaffinity="0" contype="0" rgba=".3 .3 .3 1" euler="0 1 0"/>
+		</body>
+		<geom class='scene' mesh="wall" pos="0 10 0" type="mesh" material="MatMetal"/>
+		<geom class='scene' type="box" pos="0 10 3.5" size="5 .01 3.5" material="MatGlass"/>
+		<geom class='scene' mesh="wall" pos="0 -10 0" type="mesh" material="MatMetal" euler="0 0 -3.14"/>
+		<geom class='scene' type="box" pos="0 -10 3.5" size="5 .01 3.5" material="MatGlass"/>
+		<geom class='scene' mesh="wall" pos="10 0 0" type="mesh" material="MatMetal" euler="0 0 -1.57"/>
+		<geom class='scene' type="box" pos="10 0 3.5" size=".01 5 3.5" material="MatGlass"/>
+		<geom class='scene' mesh="wall" pos="-10 0 0" type="mesh" material="MatMetal" euler="0 0 1.57"/>
+		<geom class='scene' type="box" pos="-10 0 3.5" size=".01 5 3.5" material="MatGlass"/>
+		<!-- co-ordinate axis -->
+		<site name="xaxis" fromto="0 0 0 1 0 0" size=".005" type="capsule" rgba="1 0 0 .25" group="3"/>
+		<site name="yaxis" fromto="0 0 0 0 1 0" size=".005" type="capsule" rgba="0 1 0 .25" group="3"/>
+		<!-- ======= fr3 ======= -->
+		<body name="arm_pose" pos="0.2 0.55 0.517" euler="0 0 0">
+			<!-- fr3 -->
+			<body name="fr3">
+				<geom type="mesh" rgba="1 1 1 1" mesh="link_f_0" />
+				<geom pos="0.00011097 -0.0010487 0.0055" type="mesh" material="whitearm_mat" mesh="link_f_1" />
+				<body name="link_f_2" pos="0 0 0.086" quat="0.993882 0.11043 -0.000211569 0.00190411">
+					<inertial pos="-0.0040487 0.012907 0.057364" quat="0.700839 -0.0942242 0.0618927 0.704355" mass="0.81446" diaginertia="0.00136251 0.00130027 0.000936073" />
+					<joint name="joint1" class="joint1"/>
+					<geom type="mesh" material="whitearm_mat" mesh="link_f_2" />
+					<body name="link_f_3" pos="-0.049946 0.013983 0.062189" quat="0.552398 0.441534 -0.551915 -0.441921">
+						<inertial pos="-5.1525e-07 0.14 0.060209" quat="0.707107 0.707107 -7.22022e-06 -1.41656e-05" mass="2.2891" diaginertia="0.0048227 0.0039713 0.0029919" />
+						<joint name="joint2" class="joint2"/>
+						<geom type="mesh" material="whitearm_mat" mesh="link_f_3" />
+						<body name="link_f_4" pos="0 0.28 0" quat="-2.59734e-06 0.707105 -0.707108 2.59735e-06">
+							<inertial pos="-0.12698 -1.1288e-06 0.04429" quat="0.456392 0.540109 0.540101 0.456376" mass="1.505" diaginertia="0.0021958 0.00193945 0.00141335" />
+							<joint name="joint3" class="joint3"/>
+							<geom type="mesh" material="whitearm_mat" mesh="link_f_4" />
+							<body name="link_f_5" pos="-0.24 0 -0.0068" quat="1.34924e-11 3.67321e-06 -1 -3.67321e-06">
+								<inertial pos="0.0045835 2.5116e-07 0.041137" quat="0.513247 0.486382 0.486228 0.513413" mass="0.57329" diaginertia="0.00075771 0.000719539 0.000524571" />
+								<joint name="joint4" class="joint4"/>
+								<geom type="mesh" material="whitearm_mat" mesh="link_f_5" />
+								<body name="link_f_6" pos="0.0568 0 0.045" quat="0.499015 -0.500981 0.499019 -0.500981">
+									<inertial pos="6.1654e-06 -0.0014483 0.040997" quat="0.715413 0.698699 0.0012034 0.00158311" mass="0.54762" diaginertia="0.000678913 0.000640925 0.000507173" />
+									<joint name="joint5" class="joint5"/>
+									<geom type="mesh" material="whitearm_mat" mesh="link_f_6" />
+									<body name="link_f_7" pos="0.00022307 -0.0568 0.045" quat="0.707105 0.707108 0 0">
+										<!-- the camera on the end point of arm-->
+										<camera name="eye" pos="0 -0.05 0.05" euler="1.57 3.1415 0" fovy="72.5376526571421"/>
+										<inertial pos="-0.00010895 -0.010605 0.030567" quat="0.501185 0.499576 -0.498601 0.500634" mass="0.29275" diaginertia="0.000240171 0.00015903 0.000152509" />
+										<joint name="joint6" class="joint6"/>
+										<site name="endpoint" pos='0 0 0' euler="0 -1.5708 0" size='0.001' type='sphere'/>
+										<geom type="mesh" rgba="1 1 1 1" mesh="link_f_7" />
+										<!-- right_hand -->
+										<body name="right_hand_base" pos="0 0 0.063" quat="-0.7071 0 0 0.7071">
+											<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.75294 0.75294 0.75294 1" mesh="right_hand_base"/>
+											<geom type="mesh" rgba="0.75294 0.75294 0.75294 1" mesh="right_hand_base" contype="0" conaffinity="0" group="1" density="0"/>
+											<body name="r_f_link1_1" pos="0.032783 0.023781 0.11211" quat="0.151551 -0.775385 -0.612635 0.0221215">
+												<inertial pos="0.00197785 -0.000351482 0.0134505" quat="0.716223 -0.0774322 -0.0528539 0.691545" mass="0.00440996" diaginertia="5.49477e-10 4.74828e-10 2.47887e-10"/>
+												<joint name="r_f_joint1_1" pos="0 0 0" axis="0 0 1" range="0 2.2" actuatorfrcrange="-10 10"/>
+												<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link1_1"/>
+												<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link1_1" contype="0" conaffinity="0" group="1" density="0"/>
+												<body name="r_f_link1_2" pos="0.0083307 0 0" quat="0.707105 -0.707108 0 0">
+													<inertial pos="0.0214331 0.000179495 -0.00129805" quat="0.0147975 0.706538 -0.0147802 0.707366" mass="0.00995222" diaginertia="2.13766e-09 2.06968e-09 7.73846e-10"/>
+													<joint name="r_f_joint1_2" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+													<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link1_2"/>
+													<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link1_2" contype="0" conaffinity="0" group="1" density="0"/>
+													<body name="r_f_link1_3" pos="0.043 0 0">
+														<inertial pos="0.0134587 -0.000699996 -0.00129335" quat="0.0206042 0.706807 -0.0206042 0.706807" mass="0.00457333" diaginertia="4.74688e-10 4.45715e-10 2.54052e-10"/>
+														<joint name="r_f_joint1_3" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+														<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link1_3"/>
+														<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link1_3" contype="0" conaffinity="0" group="1" density="0"/>
+														<body name="r_f_link1_4" pos="0.025 0 0">
+															<inertial pos="0.0167832 -0.00318045 -0.000413119" quat="0.772949 -0.0577446 0.336575 0.534727" mass="0.00715928" diaginertia="5.97968e-08 5.92632e-08 1.8762e-09"/>
+															<joint name="r_f_joint1_4" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+															<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link1_4"/>
+															<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link1_4" contype="0" conaffinity="0" group="1" density="0"/>
+															<geom size="0.002" pos="0.035 -0.004 0" contype="0" conaffinity="0" group="1" density="0" rgba="1 0 0 1"/>
+															<geom size="0.002" pos="0.02 0 0" rgba="1 0 0 1" contype="0" conaffinity="0" group="1" density="0"/>
+															<site name="site_r_f_link1_4" pos="0.025 0.003 0" size="0.01" type="sphere"/>
+															<geom name="col_r_f_link1_4" type="capsule" contype="1" conaffinity="1" group="3" size="0.0095" fromto="0.0 0 -0.001 0.027 -0.007 -0.001"/>
+														</body>
+														<geom name="col_r_f_link1_3" type="capsule" contype="1" conaffinity="1" group="3" size="0.007" fromto="0.0125 0.003 -0.0045 0.0125 0.003 0.0023"/>
+													</body>
+													<geom name="col_r_f_link1_2" type="capsule" contype="1" conaffinity="1" group="3" size="0.0095" fromto="0.0 0 0 0.03 0 -0.002"/>
+												</body>
+											</body>
+											<body name="r_f_link2_1" pos="0.006966 0.034912 0.1644" quat="0.707105 0 -0.707108 0">
+												<inertial pos="0.00700207 9.3578e-08 0.000968546" quat="0.602113 0.370756 0.370756 0.602113" mass="0.00409704" diaginertia="3.97657e-10 3.39658e-10 2.5526e-10"/>
+												<joint name="r_f_joint2_1" pos="0 0 0" axis="0 0 1" range="0 0.6" actuatorfrcrange="-10 10"/>
+												<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="r_f_link2_1"/>
+												<geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="r_f_link2_1" contype="0" conaffinity="0" group="1" density="0"/>
+												<body name="r_f_link2_2" pos="0.017 0 0" quat="0.707105 -0.707108 0 0">
+													<inertial pos="0.0211623 -0.000590509 -2.03591e-06" quat="0.505873 0.5052 0.494072 0.49473" mass="0.0094284" diaginertia="2.07218e-09 2.05412e-09 6.92926e-10"/>
+													<joint name="r_f_joint2_2" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+													<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link2_2"/>
+													<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link2_2" contype="0" conaffinity="0" group="1" density="0"/>
+													<body name="r_f_link2_3" pos="0.043 0 0">
+														<inertial pos="0.0134587 -0.000699996 -9.33093e-07" quat="0.0206042 0.706807 -0.0206042 0.706807" mass="0.00457333" diaginertia="4.74688e-10 4.45715e-10 2.54052e-10"/>
+														<joint name="r_f_joint2_3" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+														<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link2_3"/>
+														<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link2_3" contype="0" conaffinity="0" group="1" density="0"/>
+														<body name="r_f_link2_4" pos="0.025 0 0">
+															<inertial pos="0.0167832 -0.00318045 0.000698736" quat="0.764727 -0.0731551 0.387984 0.509225" mass="0.00715928" diaginertia="4.72367e-08 4.67261e-08 1.86419e-09"/>
+															<joint name="r_f_joint2_4" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+															<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link2_4"/>
+															<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link2_4" contype="0" conaffinity="0" group="1" density="0"/>
+															<geom size="0.002" pos="0.035 -0.004 0" contype="0" conaffinity="0" group="1" density="0" rgba="1 0 0 1"/>
+															<geom size="0.002" pos="0.02 0 0" rgba="1 0 0 1" contype="0" conaffinity="0" group="1" density="0"/>
+															<site name="site_r_f_link2_4" pos="0.025 0.003 0" size="0.01" type="sphere"/>
+															<geom name="col_r_f_link2_4" type="capsule" contype="1" conaffinity="1" group="3" size="0.0095" fromto="0.0 0 0 0.026 -0.007 0"/>
+														</body>
+														<geom name="col_r_f_link2_3" type="capsule" contype="1" conaffinity="1" group="3" size="0.007" fromto="0.012 0.003 -0.0035 0.012 0.003 0.0035"/>
+													</body>
+													<geom name="col_r_f_link2_2" type="capsule" contype="1" conaffinity="1" group="3" size="0.0095" fromto="0.005 0 0 0.03 0 0"/>
+												</body>
+											</body>
+											<body name="r_f_link3_1" pos="0.006966 0.010612 0.1734" quat="0.707105 0 -0.707108 0">
+												<inertial pos="0.00700207 9.45418e-08 0.000968552" quat="0.602113 0.370756 0.370756 0.602113" mass="0.00409704" diaginertia="3.97657e-10 3.39658e-10 2.55261e-10"/>
+												<joint name="r_f_joint3_1" pos="0 0 0" axis="0 0 1" range="-0.001 0.001"/>
+												<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="r_f_link3_1"/>
+												<geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="r_f_link3_1" contype="0" conaffinity="0" group="1" density="0"/>
+												<body name="r_f_link3_2" pos="0.017 0 0" quat="0.707105 -0.707108 0 0">
+													<inertial pos="0.0211623 -0.000590509 -2.03591e-06" quat="0.505873 0.5052 0.494072 0.49473" mass="0.0094284" diaginertia="2.07218e-09 2.05412e-09 6.92926e-10"/>
+													<joint name="r_f_joint3_2" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+													<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link3_2"/>
+													<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link3_2" contype="0" conaffinity="0" group="1" density="0"/>
+													<body name="r_f_link3_3" pos="0.043 0 0">
+														<inertial pos="0.0134587 -0.000699996 -9.33093e-07" quat="0.0206042 0.706807 -0.0206042 0.706807" mass="0.00457333" diaginertia="4.74688e-10 4.45715e-10 2.54052e-10"/>
+														<joint name="r_f_joint3_3" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+														<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link3_3"/>
+														<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link3_3" contype="0" conaffinity="0" group="1" density="0"/>
+														<body name="r_f_link3_4" pos="0.025 0 0">
+															<inertial pos="0.0167832 -0.00318045 0.000698736" quat="0.764727 -0.0731551 0.387984 0.509225" mass="0.00715928" diaginertia="4.72367e-08 4.67261e-08 1.86419e-09"/>
+															<joint name="r_f_joint3_4" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+															<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link3_4"/>
+															<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link3_4" contype="0" conaffinity="0" group="1" density="0"/>
+															<geom size="0.002" pos="0.035 -0.004 0" contype="0" conaffinity="0" group="1" density="0" rgba="1 0 0 1"/>
+															<geom size="0.002" pos="0.02 0 0" rgba="1 0 0 1" contype="0" conaffinity="0" group="1" density="0"/>
+															<site name="site_r_f_link3_4" pos="0.025 0.003 0" size="0.01" type="sphere"/>
+															<geom name="col_r_f_link3_4" type="capsule" contype="1" conaffinity="1" group="3" size="0.0095" fromto="0.0 0 0 0.026 -0.007 0"/>
+														</body>
+														<geom name="col_r_f_link3_3" type="capsule" contype="1" conaffinity="1" group="3" size="0.007" fromto="0.012 0.003 -0.0035 0.012 0.003 0.0035"/>
+													</body>
+													<geom name="col_r_f_link3_2" type="capsule" contype="1" conaffinity="1" group="3" size="0.0095" fromto="0.005 0 0 0.03 0 0"/>
+												</body>
+											</body>
+											<body name="r_f_link4_1" pos="0.006966 -0.013688 0.1644" quat="-2.59734e-06 0.707105 2.59735e-06 0.707108">
+												<inertial pos="0.00700206 -9.456e-08 -0.000968554" quat="0.370756 0.602113 0.602113 0.370756" mass="0.00409704" diaginertia="3.97657e-10 3.39658e-10 2.55261e-10"/>
+												<joint name="r_f_joint4_1" pos="0 0 0" axis="0 0 1" range="0 0.6" actuatorfrcrange="-10 10"/>
+												<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.79216 0.81961 0.93333 1" mesh="r_f_link4_1"/>
+												<geom type="mesh" rgba="0.79216 0.81961 0.93333 1" mesh="r_f_link4_1" contype="0" conaffinity="0" group="1" density="0"/>
+												<body name="r_f_link4_2" pos="0.017 0 0" quat="0.707105 0.707108 0 0">
+													<inertial pos="0.0211623 -0.000590509 -2.03591e-06" quat="0.505873 0.5052 0.494072 0.49473" mass="0.0094284" diaginertia="2.07218e-09 2.05412e-09 6.92926e-10"/>
+													<joint name="r_f_joint4_2" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+													<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link4_2"/>
+													<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link4_2" contype="0" conaffinity="0" group="1" density="0"/>
+													<body name="r_f_link4_3" pos="0.043 0 0">
+														<inertial pos="0.0134587 -0.000699996 -9.33093e-07" quat="0.0206042 0.706807 -0.0206042 0.706807" mass="0.00457333" diaginertia="4.74688e-10 4.45715e-10 2.54052e-10"/>
+														<joint name="r_f_joint4_3" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+														<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link4_3"/>
+														<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link4_3" contype="0" conaffinity="0" group="1" density="0"/>
+														<body name="r_f_link4_4" pos="0.025 0 0">
+															<inertial pos="0.0167832 -0.00318045 0.000698736" quat="0.764727 -0.0731551 0.387984 0.509225" mass="0.00715928" diaginertia="4.72367e-08 4.67261e-08 1.86419e-09"/>
+															<joint name="r_f_joint4_4" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+															<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link4_4"/>
+															<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link4_4" contype="0" conaffinity="0" group="1" density="0"/>
+															<geom size="0.002" pos="0.035 -0.004 0" contype="0" conaffinity="0" group="1" density="0" rgba="1 0 0 1"/>
+															<geom size="0.002" pos="0.02 0 0" rgba="1 0 0 1" contype="0" conaffinity="0" group="1" density="0"/>
+															<site name="site_r_f_link4_4" pos="0.025 0.003 0" size="0.01" type="sphere"/>
+															<geom name="col_r_f_link4_4" type="capsule" contype="1" conaffinity="1" group="3" size="0.0095" fromto="0.0 0 0 0.026 -0.007 0"/>
+														</body>
+														<geom name="col_r_f_link4_3" type="capsule" contype="1" conaffinity="1" group="3" size="0.007" fromto="0.012 0.003 -0.0035 0.012 0.003 0.0035"/>
+													</body>
+													<geom name="col_r_f_link4_2" type="capsule" contype="1" conaffinity="1" group="3" size="0.0095" fromto="0.005 0 0 0.03 0 0"/>
+												</body>
+											</body>
+											<body name="r_f_link5_1" pos="0.006966 -0.037988 0.1504" quat="-2.59734e-06 0.707105 2.59735e-06 0.707108">
+												<inertial pos="0.00700207 -9.35677e-08 -0.000968542" quat="0.370756 0.602113 0.602113 0.370756" mass="0.00409703" diaginertia="3.97656e-10 3.39658e-10 2.5526e-10"/>
+												<joint name="r_f_joint5_1" pos="0 0 0" axis="0 0 1" range="0 0.6" actuatorfrcrange="-10 10"/>
+												<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.792157 0.819608 0.933333 1" mesh="r_f_link5_1"/>
+												<geom type="mesh" rgba="0.792157 0.819608 0.933333 1" mesh="r_f_link5_1" contype="0" conaffinity="0" group="1" density="0"/>
+												<body name="r_f_link5_2" pos="0.017 0 0" quat="0.707105 0.707108 0 0">
+													<inertial pos="0.0211623 -0.000590509 -2.03591e-06" quat="0.505873 0.5052 0.494072 0.49473" mass="0.0094284" diaginertia="2.07218e-09 2.05412e-09 6.92926e-10"/>
+													<joint name="r_f_joint5_2" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+													<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link5_2"/>
+													<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link5_2" contype="0" conaffinity="0" group="1" density="0"/>
+													<body name="r_f_link5_3" pos="0.043 0 0">
+														<inertial pos="0.0134587 -0.000699996 -9.33093e-07" quat="0.0206042 0.706807 -0.0206042 0.706807" mass="0.00457333" diaginertia="4.74688e-10 4.45715e-10 2.54052e-10"/>
+														<joint name="r_f_joint5_3" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+														<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link5_3"/>
+														<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link5_3" contype="0" conaffinity="0" group="1" density="0"/>
+														<body name="r_f_link5_4" pos="0.025 0 0">
+															<inertial pos="0.0167832 -0.00318045 0.000698736" quat="0.764727 -0.0731551 0.387984 0.509225" mass="0.00715928" diaginertia="4.72367e-08 4.67261e-08 1.86419e-09"/>
+															<joint name="r_f_joint5_4" pos="0 0 0" axis="0 0 1" range="0 1.3" actuatorfrcrange="-10 10"/>
+															<geom type="mesh" contype="0" conaffinity="0" group="1" density="0" rgba="0.6 0.6 0.6 1" mesh="r_f_link5_4"/>
+															<geom type="mesh" rgba="0.6 0.6 0.6 1" mesh="r_f_link5_4" contype="0" conaffinity="0" group="1" density="0"/>
+															<geom size="0.002" pos="0.035 -0.004 0" contype="0" conaffinity="0" group="1" density="0" rgba="1 0 0 1"/>
+															<geom size="0.002" pos="0.02 0 0" rgba="1 0 0 1" contype="0" conaffinity="0" group="1" density="0"/>
+															<site name="site_r_f_link5_4" pos="0.025 0.003 0" size="0.01" type="sphere"/>
+															<geom name="col_r_f_link5_4" type="capsule" contype="1" conaffinity="1" group="3" size="0.0095" fromto="0.0 0 0 0.026 -0.007 0"/>
+														</body>
+														<geom name="col_r_f_link5_3" type="capsule" contype="1" conaffinity="1" group="3" size="0.007" fromto="0.012 0.003 -0.0035 0.012 0.003 0.0035"/>
+													</body>
+													<geom name="col_r_f_link5_2" type="capsule" contype="1" conaffinity="1" group="3" size="0.0095" fromto="0.005 0 0 0.03 0 0"/>
+												</body>
+											</body>
+											<geom name="col_right_hand_base" type="box" contype="1" conaffinity="1" group="3" size="0.0273 0.05 0.05" pos="-0.0022 0 0.11"/>
+										</body>
+									</body>
+								</body>
+							</body>
+						</body>
+					</body>
+				</body>
+			</body>
+		</body>
+		<body name="drone" pos="-0.3 0.7 0.685" euler="0 0 0">
+			<inertial pos="0.04 0 -0.01" mass="0.1" diaginertia="0.01 0.01 0.01"/>
+			<joint type="free" damping="0"/>
+			<geom type="mesh" rgba="0.6 0.85 1.0 1" mesh="drone" contype="0" conaffinity="0"/>
+			<geom type="box" size="0.045 0.05 0.001035" pos="0.045 0 0.012265" solref="0.005 1" solimp="0.8 0.9 0.001" friction="3. 2. 2." rgba="1 1 1 0"/>
+			<geom type="box" size="0.045 0.05 0.000615" pos="0.045 0 0.000615" solref="0.005 1" solimp="0.8 0.9 0.001" friction="3. 2. 2." rgba="1 1 1 0"/>
+			<geom type="box" size="0.03335 0.020115 0.005" pos="0.03335 0.029885 0.00623" solref="0.005 1" solimp="0.8 0.9 0.001" friction="3. 2. 2." rgba="1 1 1 0"/>
+			<geom type="box" size="0.03335 0.020115 0.005" pos="0.03335 -0.029885 0.00623" solref="0.005 1" solimp="0.8 0.9 0.001" friction="3. 2. 2." rgba="1 1 1 0"/>
+			<geom type="box" size="0.01165 0.05 0.005" pos="0.07835 0 0.00623" solref="0.005 1" solimp="0.8 0.9 0.001" friction="3. 2. 2." rgba="1 1 1 0"/>
+			<geom type="cylinder" size="0.0047 0.0068" pos="0.0224 0.0307 -0.0068" solref="0.001 2" solimp="0.99 0.99 0.001" friction="3. 2. 2." rgba="1 1 1 0"/>
+			<geom type="cylinder" size="0.0047 0.0068" pos="0.0224 -0.0307 -0.0068" solref="0.001 2" solimp="0.99 0.99 0.001" friction="3. 2. 2." rgba="1 1 1 0"/>
+			<geom type="cylinder" size="0.0047 0.0068" pos="0.0676 0.0307 -0.0068" solref="0.001 2" solimp="0.99 0.99 0.001" friction="3. 2. 2." rgba="1 1 1 0"/>
+			<geom type="cylinder" size="0.0047 0.0068" pos="0.0676 -0.0307 -0.0068" solref="0.001 2" solimp="0.99 0.99 0.001" friction="3. 2. 2." rgba="1 1 1 0"/>
+		</body>
+		<body name="battery_link" pos="-0.145 0.2555 0.788" quat="0.70710678 0.70710678 0.         0.        ">
+			<inertial pos="-0.044095 -3.8631e-05  -7.3531e-05" quat="0.502678 0.502678 0.497308 0.497308" mass="0.01673" diaginertia="6.91142e-06 6.5408e-06 6.54448e-07"/>
+			<joint type="free"/>
+			<geom type="mesh" class="purple" mesh="battery_link_0" solref="-300 -10" solimp="0.99 0.99 0.001"/>
+			<geom type="box" size="0.03 0.0034 0.005" pos="-0.05 0 0" class="purple" solref="0.001 2" solimp="0.99 0.99 0.001"/>
+		</body>
+		<body name="support_drone" pos="-0.305 0.75 0.51" quat="0.70710678 0.70710678 0.         0.        ">
+			<inertial pos="0.14969 -0.036011 -0.012955" quat="0.49337 0.495686 0.505092 0.50573" mass="3.0247" diaginertia="0.0129194 0.012204 0.00160241"/>
+			<geom type="mesh" material="whitearm_mat" mesh="support_drone" solref="0.001 2" solimp="0.99 0.99 0.001" contype="0" conaffinity="0"/>
+			<geom type="box" size="0.01483 0.0075 0.0302" pos="0.05 0.168 0.05" class="grey"/>
+			<geom type="box" size="0.003635 0.0075 0.02345" pos="0.06483 0.168 0.05" class="grey"/>
+			<geom type="box" size="0.003635 0.0075 0.02345" pos="0.03517 0.168 0.05" class="grey"/>
+			<!-- <geom type="box" size="0.1 0.1 0.1" rgba="1 0 0 1"/> -->
+		</body>
+		<body name="table" pos="0 0 0.5">
+			<!-- 边框和桌面 -->
+			<geom type="mesh" pos="0 0.5 0.001" class="grey" mesh="base_0" group="2" contype="0" conaffinity="0" size="0.99"/>
+			<geom type="box" size="0.5 0.5 0.01" pos="0 0.5 0" class="grey" solref="0.001 2" solimp="0.99 0.99 0.001" friction="3. 2. 2."/>
+			<geom type="box" size="0.5 0.5 0.24" pos="0 0.5 -0.25" class="grey" solref="0.001 2" solimp="0.99 0.99 0.001" friction="3. 2. 2."/>
+			<!-- 无人机底座 -->
+			<geom pos="0.022321 0.25764 0" type="mesh" class="grey" mesh="link_2" group="2" contype="0" conaffinity="0" />
+			<geom type="box" size="0.0325 0.0355 0.001" pos="0.016 0.254978 0.269" mass="1.0" class="grey" solref="0.001 2" solimp="0.99 0.99 0.001" friction="3. 2. 2."/>
+			<geom type="box" size="0.004 0.004 0.032" pos="0.064 0.286 0.260" class="grey"/>
+			<geom type="box" size="0.004 0.004 0.032" pos="0.064 0.225 0.260" class="grey"/>
+			<!-- 电池夹爪底座 -->
+			<geom pos="-0.332 0.39 0" type="mesh" class="grey" mesh="link_1" contype="0" conaffinity="0"/>
+			<body name="link_1_1" pos="-0.455 0.338 0.30321">
+				<inertial pos="0.14969 -0.036011 -0.012955" quat="0.49337 0.495686 0.505092 0.50573" mass="3.0247" diaginertia="0.0129194 0.012204 0.00160241" />
+				<joint name="joint_1_1" pos="0 0 0" axis="1 0 0" type="slide" limited="true" range="0 0.14" damping="30" frictionloss="0.6" />
+				<!-- 蓝色部分 -->
+				<geom type="mesh" class="grey" mesh="link_1_1" contype="0" conaffinity="0" />
+				<!-- 红杆 -->
+				<body name="link_1_1_1" pos="0.213 -0.081 -0.013">
+					<inertial pos="-0.0625 0 0" quat="0.5 0.5 0.5 0.5" mass="0.0042412" diaginertia="5.5266e-06 5.5266e-06 8.4823e-09" />
+					<joint name="joint_1_1_1" pos="0 0 0" axis="1 0 0" type="slide" limited="true" range="0 0.125" damping="2" frictionloss="0.6" />
+					<geom type="mesh" class="red" mesh="link_1_1_1" contype="0" conaffinity="0"/>
+					<geom type="cylinder" size="0.002 0.09" pos="-0.09 0 0" quat="0.70710678 0.         0.70710678 0." class="red"/>
+				</body>
+				<!-- 夹爪2 -->
+				<body name="link_1_1_21" pos="0.265 -0.0528 -0.0365">
+					<inertial pos="-7.9814e-09 -0.015444 0.00098912" quat="0.561641 0.429604 -0.429604 0.561641" mass="0.010592" diaginertia="1.10594e-06 1.033e-06 6.39811e-07" />
+					<joint name="joint_1_1_21" pos="0 0 0" axis="0 0 -1" type="slide" limited="true" range="-0.02 0.02" damping="0.6" frictionloss="0.6" />
+					<geom type="mesh" class="red" mesh="link_1_1_21" contype="0" conaffinity="0"/>
+					<geom type="box" size="0.008 0.008 0.002" pos="0 -0.03 0.004" class="red"/>
+				</body>
+				<body name="link_1_1_22" pos="0.265 -0.0528 0.0105">
+					<inertial pos="7.9898e-09 -0.015444 -0.00098912" quat="0.429604 0.561641 -0.561641 0.429604" mass="0.010592" diaginertia="1.10594e-06 1.033e-06 6.39811e-07" />
+					<joint name="joint_1_1_22" pos="0 0 0" axis="0 0 -1" type="slide" limited="true" range="-0.02 0.02" damping="0.6" frictionloss="0.6" />
+					<geom type="mesh" class="red" mesh="link_1_1_22" contype="0" conaffinity="0"/>
+					<geom type="box" size="0.008 0.008 0.002" pos="0 -0.03 -0.004" class="red"/>
+				</body>
+			</body>
+			<body name="link_2_11" pos="0.0009 0.181478 0.28416">
+				<inertial pos="0.015 0.015834 -0.029932" quat="0.865658 0.500635 0.000692267 -0.000948006" mass="0.074437" diaginertia="5.745e-05 5.41081e-05 3.86049e-05" />
+				<joint name="joint_2_11" pos="0 0 0" axis="0 -1 0" type="slide" limited="true" range="-0.02 0" damping="0.01" frictionloss="5" />
+				<geom type="mesh" class="purple" mesh="link_2_11" contype="0" conaffinity="0"/>
+				<geom type="box" size="0.026 0.0026 0.034" pos="0.015 0.0099 -0.024" class="purple"/>
+			</body>
+			<body name="link_2_12" pos="0.0009 0.328478 0.28416">
+				<inertial pos="0.015 -0.015834 -0.029932" quat="0.500635 0.865658 -0.000948006 0.000692267" mass="0.074437" diaginertia="5.745e-05 5.41081e-05 3.86049e-05" />
+				<joint name="joint_2_12" pos="0 0 0" axis="0 -1 0" type="slide" limited="true" range="0 0.02" damping="0.01" frictionloss="5" />
+				<geom type="mesh" class="purple" mesh="link_2_12" contype="0" conaffinity="0"/>
+				<geom type="box" size="0.026 0.0026 0.034" pos="0.015 -0.0099 -0.024" class="purple"/>
+			</body>
+		</body>
+	</worldbody>
+	<!-- 设置驱动器 -->
+	<actuator>
+		<position name="joint1" ctrllimited="true" ctrlrange="-3.052 3.052" joint="joint1" kp="20000" kv="1000" user="1" forcelimited="true" forcerange="-1000 1000"/>
+		<position name="joint2" ctrllimited="true" ctrlrange="-4.622 1.482" joint="joint2" kp="20000" kv="1000" user="1" forcelimited="true" forcerange="-1000 1000"/>
+		<position name="joint3" ctrllimited="true" ctrlrange="-2.616 2.616" joint="joint3" kp="20000" kv="1000" user="1" forcelimited="true" forcerange="-1000 1000"/>
+		<position name="joint4" ctrllimited="true" ctrlrange="-4.622 1.482" joint="joint4" kp="20000" kv="1000" user="1" forcelimited="true" forcerange="-1000 1000"/>
+		<position name="joint5" ctrllimited="true" ctrlrange="-3.052 3.052" joint="joint5" kp="20000" kv="1000" user="1" forcelimited="true" forcerange="-1000 1000"/>
+		<position name="joint6" ctrllimited="true" ctrlrange="-3.052 3.052" joint="joint6" kp="20000" kv="1000" user="1" forcelimited="true" forcerange="-1000 1000"/>
+		<position name="act_r_f_joint1_2" joint="r_f_joint1_2" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint1_3" joint="r_f_joint1_3" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint1_4" joint="r_f_joint1_4" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint2_2" joint="r_f_joint2_2" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint2_3" joint="r_f_joint2_3" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint2_4" joint="r_f_joint2_4" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint3_2" joint="r_f_joint3_2" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint3_3" joint="r_f_joint3_3" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint3_4" joint="r_f_joint3_4" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint4_2" joint="r_f_joint4_2" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint4_3" joint="r_f_joint4_3" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint4_4" joint="r_f_joint4_4" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint5_2" joint="r_f_joint5_2" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint5_3" joint="r_f_joint5_3" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint5_4" joint="r_f_joint5_4" kp="20" kv="0.5" ctrlrange="0 1.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint1_1" joint="r_f_joint1_1" kp="20" kv="0.5" ctrlrange="0 2.2" forcerange="-5 5"/>
+		<position name="act_r_f_joint2_1" joint="r_f_joint2_1" kp="20" kv="0.5" ctrlrange="0 0.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint3_1" joint="r_f_joint3_1" kp="20" kv="0.5" ctrlrange="-0.0001 0.0001" forcerange="-5 5"/>
+		<position name="act_r_f_joint4_1" joint="r_f_joint4_1" kp="20" kv="0.5" ctrlrange="0 0.3" forcerange="-5 5"/>
+		<position name="act_r_f_joint5_1" joint="r_f_joint5_1" kp="20" kv="0.5" ctrlrange="0 0.6" forcerange="-5 5"/>
+		<position name="batt_u_jaw" joint="joint_1_1_22" kp="200" kv="0.1" ctrlrange="-0.02 0.02" forcerange="-20 20"/>
+		<position name="batt_l_jaw" joint="joint_1_1_21" kp="200" kv="0.1" ctrlrange="-0.02 0.02" forcerange="-20 20"/>
+		<position name="drone_r_jaw" joint="joint_2_11" kp="200" kv="0.1" ctrlrange="-0.02 0.02" forcerange="-20 20"/>
+		<position name="drone_l_jaw" joint="joint_2_12" kp="200" kv="0.1" ctrlrange="-0.02 0.02" forcerange="-20 20"/>
+		<position name="sliderod" joint="joint_1_1_1" kp="200" kv="0.1" ctrlrange="0 0.1" forcerange="-20 20"/>
+		<position name="slideblock" joint="joint_1_1" kp="200" kv="0.1" ctrlrange="0 0.15" forcerange="-20 20"/>
+	</actuator>
+</mujoco>

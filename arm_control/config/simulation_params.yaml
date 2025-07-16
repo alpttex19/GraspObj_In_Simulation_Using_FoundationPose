@@ -1,0 +1,696 @@
+# MuJoCo Simulation Parameters
+mujoco_simulation:
+  ros__parameters:
+    # Simulation settings
+    simulation_speed_factor: 5.0
+    model_file: "main.xml"
+    
+    # Camera settings
+    camera_name: "eye"
+    image_width: 640
+    image_height: 480
+    
+    # Publishing rates (Hz)
+    camera_data_rate: 0.33  # Every 3 seconds
+    
+    # Output directory
+    output_dir: "drone_picture"
+    
+    # Viewer settings
+    viewer_distance: 3.0
+    viewer_elevation: -20
+    viewer_azimuth: 180
+
+# BlenderProc Renderer Parameters
+blender_renderer:
+  ros__parameters:
+    # Rendering settings
+    width: 640
+    height: 480
+    fovy_deg: 72.5376526571421
+    
+    # Scene settings
+    scene_file: "scene_1.blend"
+    
+    # Output settings
+    output_dir: "./drone_picture"
+    
+    # Light settings
+    light_energy: 500
+    light_positions:
+      - [0, 0, 5]
+    
+    # Depth settings
+    depth_antialiasing: true
+    depth_max_distance: 10.0
+    depth_convert_to_distance: true
+
+# Joint Publisher Parameters
+joint_publisher:
+  ros__parameters:
+    # Sequence timing
+    initial_delay: 1.0
+    step_delay: 0.1
+    long_step_delay: 0.5
+    sequence_pause: 1.0
+    
+    # Interpolation settings
+    default_steps: 20
+    slow_steps: 1000
+    medium_steps: 150
+    fast_steps: 50
+    
+    # Safety limits (optional)
+    joint_limits:
+      joint1: [-3.14, 3.14]
+      joint2: [-3.14, 3.14]
+      joint3: [-3.14, 3.14]
+      joint4: [-3.14, 3.14]
+      joint5: [-3.14, 3.14]
+      joint6: [-3.14, 3.14]
+
+# 抓取动作序列配置
+grasp_sequences:
+  # 序列1: 从零位到初始位置
+  sequence_1:
+    name: "move_to_initial_position"
+    description: "Move from zero position to initial grasp position"
+    num_steps: 1000
+    step_delay: 0.5
+    initial_positions:
+      joint1: 0
+      joint2: 0
+      joint3: 0
+      joint4: 0
+      joint5: 0
+      joint6: 0
+    target_positions:
+      joint1: -1.77
+      joint2: 0
+      joint3: 2.12
+      joint4: -1.68
+      joint5: 1.76
+      joint6: 0
+
+  # 序列2: 微调位置
+  sequence_2:
+    name: "fine_adjustment"
+    description: "Fine adjustment of arm position"
+    num_steps: 20
+    step_delay: 0.1
+    initial_positions:
+      joint1: -1.77
+      joint2: 0
+      joint3: 2.12
+      joint4: -1.68
+      joint5: 1.76
+      joint6: 0
+    target_positions:
+      joint1: -1.77
+      joint2: 0.109
+      joint3: 2.09
+      joint4: -1.63
+      joint5: 1.76
+      joint6: 0
+
+  # 序列3: 手指张开准备抓取
+  sequence_3:
+    name: "fingers_open"
+    description: "Open fingers for grasping"
+    num_steps: 20
+    step_delay: 0.1
+    initial_positions:
+      act_r_f_joint1_2: 0
+      act_r_f_joint1_3: 0
+      act_r_f_joint1_4: 0
+      act_r_f_joint1_1: 1.56
+      act_r_f_joint2_2: 0
+      act_r_f_joint2_3: 0
+      act_r_f_joint2_4: 0
+      act_r_f_joint2_1: 0
+      act_r_f_joint3_2: 0
+      act_r_f_joint3_3: 0
+      act_r_f_joint3_4: 0
+      act_r_f_joint3_1: 0
+      act_r_f_joint4_2: 0
+      act_r_f_joint4_3: 0
+      act_r_f_joint4_4: 0
+      act_r_f_joint4_1: 0
+      act_r_f_joint5_2: 0
+      act_r_f_joint5_3: 0
+      act_r_f_joint5_4: 0
+      act_r_f_joint5_1: 0
+    target_positions:
+      act_r_f_joint1_2: 0
+      act_r_f_joint1_3: 0.793
+      act_r_f_joint1_4: 1.16
+      act_r_f_joint1_1: 1.57
+      act_r_f_joint2_2: 0.533
+      act_r_f_joint2_3: 0.799
+      act_r_f_joint2_4: 1.3
+      act_r_f_joint2_1: 0.3
+      act_r_f_joint3_2: 0.507
+      act_r_f_joint3_3: 1.07
+      act_r_f_joint3_4: 1.3
+      act_r_f_joint3_1: 0
+      act_r_f_joint4_2: 0.39
+      act_r_f_joint4_3: 1.07
+      act_r_f_joint4_4: 1.3
+      act_r_f_joint4_1: 0.222
+      act_r_f_joint5_2: 0.305
+      act_r_f_joint5_3: 0.916
+      act_r_f_joint5_4: 1.3
+      act_r_f_joint5_1: 0.6
+
+  # 序列4: 手臂移动到目标位置
+  sequence_4:
+    name: "arm_to_target"
+    description: "Move arm to target position for grasping"
+    num_steps: 150
+    step_delay: 0.1
+    initial_positions:
+      joint1: -1.77
+      joint2: 0.109
+      joint3: 2.09
+      joint4: -1.63
+      joint5: 1.76
+      joint6: 0
+    target_positions:
+      joint1: -1.77
+      joint2: -0.09
+      joint3: 2.17
+      joint4: -1.72
+      joint5: 1.76
+      joint6: 0
+
+  # 序列5: 移动到抓取位置
+  sequence_5:
+    name: "move_to_grasp"
+    description: "Move to final grasp position"
+    num_steps: 400
+    step_delay: 0.1
+    initial_positions:
+      joint1: -1.77
+      joint2: -0.09
+      joint3: 2.17
+      joint4: -1.72
+      joint5: 1.76
+      joint6: 0
+    target_positions:
+      joint1: 0.519
+      joint2: 0.322
+      joint3: 1.41
+      joint4: -2.15
+      joint5: -0.6
+      joint6: 0.214
+
+  # 序列6: 精确定位
+  sequence_6:
+    name: "precise_positioning"
+    description: "Precise positioning for grasp"
+    num_steps: 200
+    step_delay: 0.1
+    initial_positions:
+      joint1: 0.519
+      joint2: 0.322
+      joint3: 1.41
+      joint4: -2.15
+      joint5: -0.6
+      joint6: 0.214
+    target_positions:
+      joint1: 0.52
+      joint2: 0.322
+      joint3: 1.41
+      joint4: -2.39
+      joint5: -0.6
+      joint6: 0.427
+
+  # 序列7: 手指调整
+  sequence_7:
+    name: "finger_adjustment"
+    description: "Adjust fingers for better grip"
+    num_steps: 300
+    step_delay: 0.1
+    initial_positions:
+      act_r_f_joint1_2: 0
+      act_r_f_joint1_3: 0.793
+      act_r_f_joint1_4: 1.16
+      act_r_f_joint1_1: 1.57
+      act_r_f_joint2_2: 0.533
+      act_r_f_joint2_3: 0.799
+      act_r_f_joint2_4: 1.3
+      act_r_f_joint2_1: 0.3
+      act_r_f_joint3_2: 0.507
+      act_r_f_joint3_3: 1.07
+      act_r_f_joint3_4: 1.3
+      act_r_f_joint3_1: 0
+      act_r_f_joint4_2: 0.39
+      act_r_f_joint4_3: 1.07
+      act_r_f_joint4_4: 1.3
+      act_r_f_joint4_1: 0.222
+      act_r_f_joint5_2: 0.305
+      act_r_f_joint5_3: 0.916
+      act_r_f_joint5_4: 1.3
+      act_r_f_joint5_1: 0.6
+    target_positions:
+      act_r_f_joint1_2: 0
+      act_r_f_joint1_3: 0.2
+      act_r_f_joint1_4: 0.8
+      act_r_f_joint1_1: 1.57
+      act_r_f_joint2_2: 0.533
+      act_r_f_joint2_3: 0.799
+      act_r_f_joint2_4: 1.3
+      act_r_f_joint2_1: 0.3
+      act_r_f_joint3_2: 0.507
+      act_r_f_joint3_3: 1.07
+      act_r_f_joint3_4: 1.3
+      act_r_f_joint3_1: 0
+      act_r_f_joint4_2: 0.39
+      act_r_f_joint4_3: 1.07
+      act_r_f_joint4_4: 1.3
+      act_r_f_joint4_1: 0.222
+      act_r_f_joint5_2: 0.305
+      act_r_f_joint5_3: 0.916
+      act_r_f_joint5_4: 1.3
+      act_r_f_joint5_1: 0.6
+
+  # 序列8: 手臂微调
+  sequence_8:
+    name: "arm_fine_adjustment"
+    description: "Fine adjustment of arm for better positioning"
+    num_steps: 300
+    step_delay: 0.1
+    initial_positions:
+      joint1: 0.52
+      joint2: 0.322
+      joint3: 1.41
+      joint4: -2.39
+      joint5: -0.6
+      joint6: 0.427
+    target_positions:
+      joint1: 0.52
+      joint2: 0.322
+      joint3: 1.41
+      joint4: -2.5
+      joint5: -0.6
+      joint6: 0.55
+  
+  # 序列9: 手指闭合抓取
+  sequence_9:
+    name: "finger_close_grasp"
+    description: "Close fingers to grasp object"
+    num_steps: 300
+    step_delay: 0.1
+    initial_positions:
+      act_r_f_joint1_2: 0
+      act_r_f_joint1_3: 0.2
+      act_r_f_joint1_4: 0.8
+      act_r_f_joint1_1: 1.57
+      act_r_f_joint2_2: 0.533
+      act_r_f_joint2_3: 0.799
+      act_r_f_joint2_4: 1.3
+      act_r_f_joint2_1: 0.3
+      act_r_f_joint3_2: 0.507
+      act_r_f_joint3_3: 1.07
+      act_r_f_joint3_4: 1.3
+      act_r_f_joint3_1: 0
+      act_r_f_joint4_2: 0.39
+      act_r_f_joint4_3: 1.07
+      act_r_f_joint4_4: 1.3
+      act_r_f_joint4_1: 0.222
+      act_r_f_joint5_2: 0.305
+      act_r_f_joint5_3: 0.916
+      act_r_f_joint5_4: 1.3
+      act_r_f_joint5_1: 0.6
+
+    target_positions:
+      act_r_f_joint1_2: 0
+      act_r_f_joint1_3: 0.2
+      act_r_f_joint1_4: 0.8
+      act_r_f_joint1_1: 1.57
+      act_r_f_joint2_2: 0.533
+      act_r_f_joint2_3: 0.799
+      act_r_f_joint2_4: 0
+      act_r_f_joint2_1: 0.3
+      act_r_f_joint3_2: 0.507
+      act_r_f_joint3_3: 1.07
+      act_r_f_joint3_4: 0.8
+      act_r_f_joint3_1: 0
+      act_r_f_joint4_2: 0.39
+      act_r_f_joint4_3: 1.07
+      act_r_f_joint4_4: 0.8
+      act_r_f_joint4_1: 0.222
+      act_r_f_joint5_2: 0.305
+      act_r_f_joint5_3: 0.916
+      act_r_f_joint5_4: 0
+      act_r_f_joint5_1: 0.6
+
+  # 序列10: 手指完全闭合
+  sequence_10:
+    name: "finger_full_close"
+    description: "Fully close fingers to secure grasp"
+    num_steps: 20
+    step_delay: 0.1
+    initial_positions:
+      act_r_f_joint1_2: 0
+      act_r_f_joint1_3: 0.2
+      act_r_f_joint1_4: 0.8
+      act_r_f_joint1_1: 1.57
+      act_r_f_joint2_2: 0.533
+      act_r_f_joint2_3: 0.799
+      act_r_f_joint2_4: 0
+      act_r_f_joint2_1: 0.3
+      act_r_f_joint3_2: 0.507
+      act_r_f_joint3_3: 1.07
+      act_r_f_joint3_4: 0.8
+      act_r_f_joint3_1: 0
+      act_r_f_joint4_2: 0.39
+      act_r_f_joint4_3: 1.07
+      act_r_f_joint4_4: 0.8
+      act_r_f_joint4_1: 0.222
+      act_r_f_joint5_2: 0.305
+      act_r_f_joint5_3: 0.916
+      act_r_f_joint5_4: 0
+      act_r_f_joint5_1: 0.6
+    target_positions:
+      act_r_f_joint1_2: 0
+      act_r_f_joint1_3: 0
+      act_r_f_joint1_4: 0
+      act_r_f_joint1_1: 1.56
+      act_r_f_joint2_2: 0
+      act_r_f_joint2_3: 0
+      act_r_f_joint2_4: 0
+      act_r_f_joint2_1: 0
+      act_r_f_joint3_2: 0
+      act_r_f_joint3_3: 0
+      act_r_f_joint3_4: 0
+      act_r_f_joint3_1: 0
+      act_r_f_joint4_2: 0
+      act_r_f_joint4_3: 0
+      act_r_f_joint4_4: 0
+      act_r_f_joint4_1: 0
+      act_r_f_joint5_2: 0
+      act_r_f_joint5_3: 0
+      act_r_f_joint5_4: 0
+      act_r_f_joint5_1: 0
+
+  # 序列11: 带着物体回到零位
+  sequence_11:
+    name: "return_to_zero"
+    description: "Return to zero position with grasped object"
+    num_steps: 20
+    step_delay: 0.1
+    initial_positions:
+      joint1: 0.52
+      joint2: 0.322
+      joint3: 1.41
+      joint4: -2.5
+      joint5: -0.6
+      joint6: 0.55
+    target_positions:
+      joint1: 0
+      joint2: 0
+      joint3: 0
+      joint4: 0
+      joint5: 0
+      joint6: 0
+
+  # 序列12: 夹爪操作 - 张开
+  sequence_12:
+    name: "gripper_open"
+    description: "Open gripper jaws"
+    num_steps: 50
+    step_delay: 0.1
+    initial_positions:
+      drone_r_jaw: 0
+      drone_l_jaw: 0
+      slideblock: 0
+      batt_u_jaw: 0
+      batt_l_jaw: 0
+    target_positions:
+      drone_r_jaw: -0.02
+      drone_l_jaw: 0.02
+      slideblock: 0.12
+      batt_u_jaw: 0.015
+      batt_l_jaw: -0.0154
+
+  # 序列13: 滑杆操作 - 伸出
+  sequence_13:
+    name: "slide_rod_extend"
+    description: "Extend slide rod"
+    num_steps: 50
+    step_delay: 0.1
+    initial_positions:
+      sliderod: 0
+    target_positions:
+      sliderod: 0.1
+
+  # 序列14: 滑杆操作 - 收回
+  sequence_14:
+    name: "slide_rod_retract"
+    description: "Retract slide rod"
+    num_steps: 50
+    step_delay: 0.1
+    initial_positions:
+      sliderod: 0.1
+    target_positions:
+      sliderod: 0
+
+  # 序列15: 夹爪关闭
+  sequence_15:
+    name: "gripper_close"
+    description: "Close gripper components"
+    num_steps: 20
+    step_delay: 0.1
+    initial_positions:
+      slideblock: 0.12
+      batt_u_jaw: 0.015
+      batt_l_jaw: -0.0154
+    target_positions:
+      slideblock: 0
+      batt_u_jaw: 0
+      batt_l_jaw: 0
+
+  # 序列16: 手指完全张开
+  sequence_16:
+    name: "fingers_full_open"
+    description: "Fully open all fingers"
+    num_steps: 20
+    step_delay: 0.1
+    initial_positions:
+      act_r_f_joint1_2: 0
+      act_r_f_joint1_3: 0
+      act_r_f_joint1_4: 0
+      act_r_f_joint1_1: 1.56
+      act_r_f_joint2_2: 0
+      act_r_f_joint2_3: 0
+      act_r_f_joint2_4: 0
+      act_r_f_joint2_1: 0
+      act_r_f_joint3_2: 0
+      act_r_f_joint3_3: 0
+      act_r_f_joint3_4: 0
+      act_r_f_joint3_1: 0
+      act_r_f_joint4_2: 0
+      act_r_f_joint4_3: 0
+      act_r_f_joint4_4: 0
+      act_r_f_joint4_1: 0
+      act_r_f_joint5_2: 0
+      act_r_f_joint5_3: 0
+      act_r_f_joint5_4: 0
+      act_r_f_joint5_1: 0
+    target_positions:
+      act_r_f_joint1_2: 0
+      act_r_f_joint1_3: 1.3
+      act_r_f_joint1_4: 1.3
+      act_r_f_joint1_1: 0
+      act_r_f_joint2_2: 0
+      act_r_f_joint2_3: 0
+      act_r_f_joint2_4: 0
+      act_r_f_joint2_1: 0
+      act_r_f_joint3_2: 1.3
+      act_r_f_joint3_3: 1.3
+      act_r_f_joint3_4: 1.3
+      act_r_f_joint3_1: 0
+      act_r_f_joint4_2: 1.3
+      act_r_f_joint4_3: 1.3
+      act_r_f_joint4_4: 1.3
+      act_r_f_joint4_1: 0
+      act_r_f_joint5_2: 1.3
+      act_r_f_joint5_3: 1.3
+      act_r_f_joint5_4: 1.3
+      act_r_f_joint5_1: 0
+
+  # 序列17: 移动到另一个位置
+  sequence_17:
+    name: "move_to_position_2"
+    description: "Move to second target position"
+    num_steps: 20
+    step_delay: 0.1
+    initial_positions:
+      joint1: 0
+      joint2: 0
+      joint3: 0
+      joint4: 0
+      joint5: 0
+      joint6: 0
+    target_positions:
+      joint1: -0.732
+      joint2: -0.105
+      joint3: 0.811
+      joint4: 0.475
+      joint5: 1.83
+      joint6: 0.0305
+
+  # 序列18: 微小抖动动作
+  sequence_18:
+    name: "small_vibration"
+    description: "Small vibration movement"
+    num_steps: 20
+    step_delay: 0.1
+    initial_positions:
+      joint1: -0.732
+      joint2: -0.105
+      joint3: 0.811
+      joint4: 0.475
+      joint5: 1.83
+      joint6: 0.0305
+    target_positions:
+      joint1: -0.732
+      joint2: -0.105
+      joint3: 0.825
+      joint4: 0.475
+      joint5: 1.83
+      joint6: 0.0305
+
+  # 序列19: 回到原位
+  sequence_19:
+    name: "return_to_original"
+    description: "Return to original position after vibration"
+    num_steps: 20
+    step_delay: 0.1
+    initial_positions:
+      joint1: -0.732
+      joint2: -0.105
+      joint3: 0.825
+      joint4: 0.475
+      joint5: 1.83
+      joint6: 0.0305
+    target_positions:
+      joint1: -0.732
+      joint2: -0.105
+      joint3: 0.811
+      joint4: 0.475
+      joint5: 1.83
+      joint6: 0.0305
+
+  # 序列20: 最终回零
+  sequence_20:
+    name: "final_return_zero"
+    description: "Final return to zero position"
+    num_steps: 20
+    step_delay: 0.1
+    initial_positions:
+      joint1: -0.732
+      joint2: -0.105
+      joint3: 0.811
+      joint4: 0.475
+      joint5: 1.83
+      joint6: 0.0305
+    target_positions:
+      joint1: 0
+      joint2: 0
+      joint3: 0
+      joint4: 0
+      joint5: 0
+      joint6: 0
+
+  # 序列21: 手指复位
+  sequence_21:
+    name: "fingers_reset"
+    description: "Reset all fingers to zero position"
+    num_steps: 20
+    step_delay: 0.1
+    initial_positions:
+      act_r_f_joint1_2: 0
+      act_r_f_joint1_3: 1.3
+      act_r_f_joint1_4: 1.3
+      act_r_f_joint1_1: 0
+      act_r_f_joint2_2: 0
+      act_r_f_joint2_3: 0
+      act_r_f_joint2_4: 0
+      act_r_f_joint2_1: 0
+      act_r_f_joint3_2: 1.3
+      act_r_f_joint3_3: 1.3
+      act_r_f_joint3_4: 1.3
+      act_r_f_joint3_1: 0
+      act_r_f_joint4_2: 1.3
+      act_r_f_joint4_3: 1.3
+      act_r_f_joint4_4: 1.3
+      act_r_f_joint4_1: 0
+      act_r_f_joint5_2: 1.3
+      act_r_f_joint5_3: 1.3
+      act_r_f_joint5_4: 1.3
+      act_r_f_joint5_1: 0
+    target_positions:
+      act_r_f_joint1_2: 0
+      act_r_f_joint1_3: 0
+      act_r_f_joint1_4: 0
+      act_r_f_joint1_1: 0
+      act_r_f_joint2_2: 0
+      act_r_f_joint2_3: 0
+      act_r_f_joint2_4: 0
+      act_r_f_joint2_1: 0
+      act_r_f_joint3_2: 0
+      act_r_f_joint3_3: 0
+      act_r_f_joint3_4: 0
+      act_r_f_joint3_1: 0
+      act_r_f_joint4_2: 0
+      act_r_f_joint4_3: 0
+      act_r_f_joint4_4: 0
+      act_r_f_joint4_1: 0
+      act_r_f_joint5_2: 0
+      act_r_f_joint5_3: 0
+      act_r_f_joint5_4: 0
+      act_r_f_joint5_1: 0
+
+  # 序列22: 夹爪复位
+  sequence_22:
+    name: "gripper_reset"
+    description: "Reset gripper to zero position"
+    num_steps: 50
+    step_delay: 0.1
+    initial_positions:
+      drone_r_jaw: -0.02
+      drone_l_jaw: 0.02
+    target_positions:
+      drone_r_jaw: 0
+      drone_l_jaw: 0
+
+# 完整抓取序列配置
+complete_grasp_sequence:
+  name: "complete_drone_grasp_sequence"
+  description: "Complete sequence for drone grasping task"
+  pause_between_sequences: 1.0
+  sequences:
+    - sequence_1   # 移动到初始位置
+    - sequence_2   # 微调位置
+    - sequence_3   # 手指张开准备抓取
+    - sequence_4   # 手臂移动到目标位置
+    - sequence_5   # 移动到抓取位置
+    - sequence_6   # 精确定位
+    - sequence_7   # 手指调整
+    - sequence_8   # 手臂微调
+    - sequence_9   # 手指闭合抓取
+    - sequence_10  # 手指完全闭合
+    - sequence_11  # 带着物体回到零位
+    - sequence_12  # 夹爪操作 - 张开
+    - sequence_13  # 滑杆操作 - 伸出
+    - sequence_14  # 滑杆操作 - 收回
+    - sequence_15  # 夹爪关闭
+    - sequence_16  # 手指完全张开
+    - sequence_17  # 移动到另一个位置
+    - sequence_18  # 微小抖动动作
+    - sequence_19  # 回到原位
+    - sequence_20  # 最终回零
+    - sequence_21  # 手指复位
+    - sequence_22  # 夹爪复位_f_joint3_2: 0.507
