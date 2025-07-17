@@ -135,6 +135,7 @@
 					<geom type="box" size="0.008 0.008 0.002" pos="0 -0.03 -0.004" class="red"/>
 				</body>
 			</body>
+			<site name="target_site" pos="-0.03 0.25 0.3" euler="0 0 0"/>
 			<body name="link_2_11" pos="0.0009 0.181478 0.28416">
 				<inertial pos="0.015 0.015834 -0.029932" quat="0.865658 0.500635 0.000692267 -0.000948006" mass="0.074437" diaginertia="5.745e-05 5.41081e-05 3.86049e-05" />
 				<joint name="joint_2_11" pos="0 0 0" axis="0 -1 0" type="slide" limited="true" range="-0.02 0" damping="0.01" frictionloss="5" />

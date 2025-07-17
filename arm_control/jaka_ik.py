@@ -47,14 +47,16 @@ class MjIKCore:
             self.FRAME_ID = 0
 
         # 获取关节信息
-        self.joint_limits = [
-            [-3.052, 3.052],
-            [-4.622, 1.482],
-            [-2.616, 2.616],
-            [-4.622, 1.482],
-            [-3.052, 3.052],
-            [-3.052, 3.052],
-        ]
+        self.joint_limits = np.array(
+            [
+                [-np.pi, np.pi],
+                [-np.pi, np.pi],
+                [-np.pi, np.pi],
+                [-np.pi, np.pi],
+                [-np.pi, np.pi],
+                [-np.pi, np.pi],
+            ]
+        )
 
         self.joint_limits = np.array(self.joint_limits)
         self.n_joints = len(self.joint_limits)
@@ -162,13 +164,16 @@ class IKCore:
         mesh_dir: str = osp.join(osp.dirname(__file__), "jaka_description"),
         target_frame_name="end_effector",
         it_max=2000,
-        eps=1e-4,
+        eps=1e-3,
         dt=1e-1,
         damp=1e-12,
         visualize=False,
     ):
         self.robot = RobotWrapper.BuildFromURDF(urdf_path, package_dirs=mesh_dir)
         self.FRAME_ID = self.robot.model.getFrameId(target_frame_name)
+        self.constraint_frame_id = self.robot.model.getFrameId("link_f_4")
+
+        self.plane_height = 0.6
         self.IT_MAX = it_max
         self.eps = eps
         self.DT = dt
@@ -179,12 +184,12 @@ class IKCore:
         # 获取关节信息
         self.joint_limits = np.array(
             [
-                [-3.052, 3.052],
-                [-4.622, 1.482],
-                [-2.616, 2.616],
-                [-4.622, 1.482],
-                [-3.052, 3.052],
-                [-3.052, 3.052],
+                [-np.pi, np.pi],
+                [-np.pi, np.pi],
+                [-np.pi, np.pi],
+                [-np.pi, np.pi],
+                [-np.pi, np.pi],
+                [-np.pi, np.pi],
             ]
         )
 
@@ -253,32 +258,15 @@ class IKCore:
         q_random = np.random.uniform(self.joint_limits[:, 0], self.joint_limits[:, 1])
         return q_random
 
-    def solve_ik(self, pos, rot, use_multiple_attempts=True):
+    def solve_ik(self, pos, rot):
         """
-        求解逆运动学
-
-        Args:
-            goal_pose: 目标位姿 (SE3对象)
-            use_multiple_attempts: 是否使用多次尝试策略
-
-        Returns:
-            q: 关节角度解
-            success: 是否成功
-            err_norm: 最终误差范数
+        原始的无约束逆运动学求解（修复版）
         """
         goal_pose = pin.SE3(rot, pos)
-        if use_multiple_attempts:
-            return self._solve_ik_multiple_attempts(goal_pose)
-        else:
-            return self._solve_ik_single_attempt(goal_pose)
-
-    def _solve_ik_single_attempt(self, goal_pose):
-        """单次尝试求解逆运动学"""
         success = False
         best_error = float("inf")
         best_q = self.q.copy()
 
-        # 误差历史记录
         error_history = []
         stagnation_threshold = 50
 
@@ -286,8 +274,9 @@ class IKCore:
             pin.forwardKinematics(self.robot.model, self.robot.data, self.q)
             pin.updateFramePlacements(self.robot.model, self.robot.data)
 
-            dMf = goal_pose.actInv(self.robot.data.oMf[self.FRAME_ID])  # in world frame
-            err = pin.log(dMf).vector  # in world frame
+            # 计算位姿误差
+            dMf = goal_pose.actInv(self.robot.data.oMf[self.FRAME_ID])
+            err = pin.log(dMf).vector
             err_norm = np.linalg.norm(err)
 
             # 记录最佳结果
@@ -309,18 +298,16 @@ class IKCore:
             condition_number = s[0] / s[-1] if s[-1] > 1e-12 else float("inf")
 
             if condition_number > 1e6:
-                # 如果接近奇异，增加阻尼
                 current_damp = self.damp * condition_number / 1e6
             else:
                 current_damp = self.damp
 
-            # 更新关节角度
+            # 计算关节速度
             try:
-                v = -J.T.dot(
-                    np.linalg.solve(J.dot(J.T) + current_damp * np.eye(6), err)
-                )
+                JJT = J.dot(J.T)
+                damped_JJT = JJT + current_damp * np.eye(6)
+                v = -J.T.dot(np.linalg.solve(damped_JJT, err))
             except np.linalg.LinAlgError:
-                # 如果矩阵奇异，使用伪逆
                 v = -np.linalg.pinv(J).dot(err)
 
             # 限制速度大小
@@ -328,196 +315,143 @@ class IKCore:
             if v_norm > 1.0:
                 v = v / v_norm
 
+            # 更新关节角度
             self.q = pin.integrate(self.robot.model, self.q, v * self.DT)
 
-            # # 应用关节限制
-            # self.q[: self.n_joints] = np.clip(
-            #     self.q[: self.n_joints],
-            #     self.joint_limits[:, 0],
-            #     self.joint_limits[:, 1],
-            # )
+            # 应用关节限制
+            if hasattr(self, "joint_limits") and self.joint_limits is not None:
+                self.q[: self.n_joints] = np.clip(
+                    self.q[: self.n_joints],
+                    self.joint_limits[:, 0],
+                    self.joint_limits[:, 1],
+                )
 
-            # # 检查是否停滞
+            # 检查停滞
             error_history.append(err_norm)
             if len(error_history) > stagnation_threshold:
                 error_history.pop(0)
                 if len(error_history) == stagnation_threshold:
                     error_change = abs(error_history[-1] - error_history[0])
                     if error_change < self.eps / 100:
-                        print(f"检测到停滞，误差变化: {error_change:.8f}")
                         break
 
         # 使用最佳结果
         self.q = best_q
         self.q = pin.normalize(self.robot.model, self.q)
 
-        if self.visualize:
+        if hasattr(self, "visualize") and self.visualize and hasattr(self, "viewer"):
             self.viewer.display(self.q)
 
         return self.q.copy(), success, best_error
 
-    def _solve_ik_multiple_attempts(self, goal_pose):
-        """多次尝试求解逆运动学"""
-        # print("使用多次尝试策略求解逆运动学...")
+        def test_forward_inverse_kinematics(self, visualize=True):
+            """
+            测试正运动学和逆运动学的一致性
 
-        # 不同的初始配置策略
-        initial_configs = []
+            Args:
+                visualize: 是否显示可视化
 
-        # 1. 当前配置
-        initial_configs.append(self.q.copy())
+            Returns:
+                results: 测试结果字典
+            """
+            print("🧪 开始正运动学和逆运动学一致性测试...")
 
-        # 2. 中性配置
-        initial_configs.append(pin.neutral(self.robot.model))
+            # 1. 生成随机关节角度
+            q_original = self.random_joint_angles()
+            q_original = np.zeros(6)
+            print(f"🎲 原始随机关节角度: {q_original}")
 
-        # 3. 随机配置
-        for _ in range(10):
-            q_random = pin.neutral(self.robot.model)
-            q_random[: self.n_joints] = self.random_joint_angles()
-            initial_configs.append(q_random)
+            # 2. 正运动学计算末端位姿
+            pose_from_fk, position, rotation = self.forward_kinematics(q_original)
+            print(f"📍 正运动学计算的末端位置: {position}")
+            print(f"🔄 正运动学计算的末端方向:\n{rotation}")
 
-        # 4. 零配置
-        initial_configs.append(np.zeros(self.robot.model.nq))
+            # 3. 使用逆运动学求解相同的位姿
+            print("\n🔍 开始逆运动学求解...")
 
-        best_solution = None
-        best_error = float("inf")
-        best_success = False
+            # 保存原始配置
+            original_q = self.q.copy()
 
-        for attempt, initial_q in enumerate(initial_configs):
-            # print(f"尝试 {attempt + 1}/{len(initial_configs)}")
+            # 重新设置初始配置（避免从相同点开始）
+            self.set_initial_configuration()
 
-            # 设置初始配置
-            self.q = initial_q.copy()
+            start_time = time.time()
+            q_solved, success, error_norm = self.solve_ik(pose_from_fk)
+            solve_time = time.time() - start_time
 
-            # 单次尝试求解
-            q_solution, success, error_norm = self._solve_ik_single_attempt(goal_pose)
+            results = {
+                "q_original": q_original,
+                "q_solved": q_solved,
+                "pose_target": pose_from_fk,
+                "success": success,
+                "error_norm": error_norm,
+                "solve_time": solve_time,
+            }
 
-            # 记录最佳结果
-            if success and error_norm < best_error:
-                best_solution = q_solution.copy()
-                best_error = error_norm
-                best_success = True
-                # print(f"  ✅ 找到更好的解!")
+            if success:
+                print(f"✅ 逆运动学求解成功!")
+                print(f"🔧 求解的关节角度: {q_solved[:self.n_joints]}")
+                print(f"📊 最终误差: {error_norm:.6f}")
+                print(f"⏱️  求解时间: {solve_time:.3f}s")
 
-                # 如果误差足够小，可以提前结束
-                if error_norm < self.eps / 10:
-                    break
-            elif not best_success and error_norm < best_error:
-                best_solution = q_solution.copy()
-                best_error = error_norm
+                # 4. 验证求解的关节角度
+                pose_from_solved, pos_solved, rot_solved = self.forward_kinematics(
+                    q_solved[: self.n_joints]
+                )
 
-        # 使用最佳结果
-        if best_solution is not None:
-            self.q = best_solution
-            return best_solution, best_success, best_error
-        else:
-            return self.q.copy(), False, best_error
+                # 计算位置和方向误差
+                position_error = np.linalg.norm(pos_solved - position)
+                rotation_error = np.linalg.norm(rot_solved - rotation)
 
-    def test_forward_inverse_kinematics(self, visualize=True):
-        """
-        测试正运动学和逆运动学的一致性
+                print(f"\n📊 验证结果:")
+                print(f"   位置误差: {position_error:.6f}")
+                print(f"   方向误差: {rotation_error:.6f}")
 
-        Args:
-            visualize: 是否显示可视化
+                # 关节角度差异
+                joint_angle_diff = np.linalg.norm(
+                    q_solved[: self.n_joints] - q_original
+                )
+                print(f"   关节角度差异: {joint_angle_diff:.6f}")
 
-        Returns:
-            results: 测试结果字典
-        """
-        print("🧪 开始正运动学和逆运动学一致性测试...")
+                results.update(
+                    {
+                        "pose_solved": pose_from_solved,
+                        "position_error": position_error,
+                        "rotation_error": rotation_error,
+                        "joint_angle_diff": joint_angle_diff,
+                    }
+                )
 
-        # 1. 生成随机关节角度
-        q_original = self.random_joint_angles()
-        q_original = np.zeros(6)
-        print(f"🎲 原始随机关节角度: {q_original}")
-
-        # 2. 正运动学计算末端位姿
-        pose_from_fk, position, rotation = self.forward_kinematics(q_original)
-        print(f"📍 正运动学计算的末端位置: {position}")
-        print(f"🔄 正运动学计算的末端方向:\n{rotation}")
-
-        # 3. 使用逆运动学求解相同的位姿
-        print("\n🔍 开始逆运动学求解...")
-
-        # 保存原始配置
-        original_q = self.q.copy()
-
-        # 重新设置初始配置（避免从相同点开始）
-        self.set_initial_configuration()
-
-        start_time = time.time()
-        q_solved, success, error_norm = self.solve_ik(pose_from_fk)
-        solve_time = time.time() - start_time
-
-        results = {
-            "q_original": q_original,
-            "q_solved": q_solved,
-            "pose_target": pose_from_fk,
-            "success": success,
-            "error_norm": error_norm,
-            "solve_time": solve_time,
-        }
-
-        if success:
-            print(f"✅ 逆运动学求解成功!")
-            print(f"🔧 求解的关节角度: {q_solved[:self.n_joints]}")
-            print(f"📊 最终误差: {error_norm:.6f}")
-            print(f"⏱️  求解时间: {solve_time:.3f}s")
-
-            # 4. 验证求解的关节角度
-            pose_from_solved, pos_solved, rot_solved = self.forward_kinematics(
-                q_solved[: self.n_joints]
-            )
-
-            # 计算位置和方向误差
-            position_error = np.linalg.norm(pos_solved - position)
-            rotation_error = np.linalg.norm(rot_solved - rotation)
-
-            print(f"\n📊 验证结果:")
-            print(f"   位置误差: {position_error:.6f}")
-            print(f"   方向误差: {rotation_error:.6f}")
-
-            # 关节角度差异
-            joint_angle_diff = np.linalg.norm(q_solved[: self.n_joints] - q_original)
-            print(f"   关节角度差异: {joint_angle_diff:.6f}")
-
-            results.update(
-                {
-                    "pose_solved": pose_from_solved,
-                    "position_error": position_error,
-                    "rotation_error": rotation_error,
-                    "joint_angle_diff": joint_angle_diff,
-                }
-            )
-
-            if position_error < 1e-3 and rotation_error < 1e-2:
-                print("✅ 一致性测试通过!")
+                if position_error < 1e-3 and rotation_error < 1e-2:
+                    print("✅ 一致性测试通过!")
+                else:
+                    print("⚠️  一致性测试存在较大误差")
             else:
-                print("⚠️  一致性测试存在较大误差")
-        else:
-            print(f"❌ 逆运动学求解失败! 最终误差: {error_norm:.6f}")
-            print(f"⏱️  求解时间: {solve_time:.3f}s")
+                print(f"❌ 逆运动学求解失败! 最终误差: {error_norm:.6f}")
+                print(f"⏱️  求解时间: {solve_time:.3f}s")
 
-        # 恢复原始配置
-        self.q = original_q
+            # 恢复原始配置
+            self.q = original_q
 
-        return results
+            return results
 
-    def get_joint_names(self):
-        """获取关节名称"""
-        joint_names = []
-        for i in range(self.robot.model.njoints):
-            joint_names.append(self.robot.model.names[i])
-        return joint_names
+        def get_joint_names(self):
+            """获取关节名称"""
+            joint_names = []
+            for i in range(self.robot.model.njoints):
+                joint_names.append(self.robot.model.names[i])
+            return joint_names
 
-    def print_model_info(self):
-        """打印模型信息"""
-        print("=" * 50)
-        print("Pinocchio模型信息")
-        print("=" * 50)
-        print(f"模型名称: {self.robot.model.name}")
-        print(f"关节数量: {self.robot.model.njoints}")
-        print(f"自由度: {self.robot.model.nq}")
-        print(f"目标frame: {self.target_frame_name} (ID: {self.FRAME_ID})")
-        print(f"关节限制:\n{self.joint_limits}")
+        def print_model_info(self):
+            """打印模型信息"""
+            print("=" * 50)
+            print("Pinocchio模型信息")
+            print("=" * 50)
+            print(f"模型名称: {self.robot.model.name}")
+            print(f"关节数量: {self.robot.model.njoints}")
+            print(f"自由度: {self.robot.model.nq}")
+            print(f"目标frame: {self.target_frame_name} (ID: {self.FRAME_ID})")
+            print(f"关节限制:\n{self.joint_limits}")
 
 
 def test_fk():
@@ -550,19 +484,39 @@ def test_fk():
 
     mj_fk_pos, mj_fk_rot = mj_fk_solver.forward_kinematics(random_q)
 
-    q_solved, success, error_norm = ik_solver.solve_ik(pos=mj_fk_pos, rot=mj_fk_rot)
-    print(q_solved, success, error_norm)
-    print(random_q)
-
-    trans = np.eye(4)
-    trans[:3, :3] = mj_fk_rot
-    trans[:3, 3] = mj_fk_pos
-    print(trans.tolist())
-
     pos_err = np.linalg.norm(pin_fk_pos - mj_fk_pos)
     rot_err = np.linalg.norm(pin_fk_rot - mj_fk_rot)
-    # print(pos_err, rot_err)
+    print(pos_err, rot_err)
+
+
+def test_ik():
+    ik_solver = IKCore()
+    object_transform = np.array(
+        [
+            [
+                0.9999999517026217,
+                2.5686209853062005e-24,
+                -0.00031079696630263986,
+                -0.25001554757930644,
+            ],
+            [1.6870530259632113e-24, 1.0, 1.369277821600483e-20, 0.7],
+            [
+                0.00031079696630263986,
+                -1.3692778079010502e-20,
+                0.9999999517026217,
+                0.7354342700508718,
+            ],
+            [0.0, 0.0, 0.0, 1.0],
+        ]
+    )
+
+    rot = object_transform[:3, :3]
+    pos = object_transform[:3, 3]
+
+    q_solved, success, error_norm = ik_solver.solve_ik(pos=pos, rot=rot)
+    print(q_solved, success, error_norm)
 
 
 if __name__ == "__main__":
     test_fk()
+    test_ik()

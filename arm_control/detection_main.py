@@ -1,5 +1,12 @@
-import time
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+简化的检测系统
+"""
 
+import time
+import numpy as np
+from typing import Dict, Any
 from base import SubSystemBase, MessageType, SystemState, logger
 
 
@@ -8,61 +15,85 @@ class DetectorSystem(SubSystemBase):
 
     def __init__(self):
         super().__init__("detector", 12348)
-        self.detecting = False
+        self.detection_time = 2.0  # 模拟检测时间
+        logger.info("检测系统已初始化")
 
-    def handle_message(self, message):
-        msg_type = message.get("type")
+    def detect_object(self, image_path: str):
+        """检测物体位置"""
+        # 模拟检测过程
+        time.sleep(self.detection_time)
 
-        if msg_type == MessageType.BEGIN_DETECT and self.state == SystemState.IDLE:
-            logger.info("Detector: Starting object detection")
-            self.state = SystemState.DETECTING
-            self.detecting = True
-        else:
-            self.state = SystemState.IDLE
-            self.detecting = False
-
-    def update(self):
-        if self.detecting and self.state == SystemState.DETECTING:
-            # 模拟检测过程
-            time.sleep(3.0)  # 模拟检测时间
-            self.detecting = False
-            self.state = SystemState.IDLE
-
-            transform = [
+        # 返回模拟的检测结果
+        # 实际应用中这里应该调用真实的检测算法
+        object_transform = np.array(
+            [
                 [
-                    -0.1266051506150792,
-                    0.9324356190612252,
-                    -0.33843012889463914,
-                    -0.14754370831255284,
+                    0.9999999517026217,
+                    2.5686209853062005e-24,
+                    -0.00031079696630263986,
+                    -0.25001554757930644,
                 ],
+                [1.6870530259632113e-24, 1.0, 1.369277821600483e-20, 0.7],
                 [
-                    -0.9413734960291823,
-                    -0.2204947386180735,
-                    -0.25533901232585243,
-                    0.4663149493563576,
-                ],
-                [
-                    -0.3127092528396425,
-                    0.2862619194857332,
-                    0.9056859481303745,
-                    0.4729813634865583,
+                    0.00031079696630263986,
+                    -1.3692778079010502e-20,
+                    0.9999999517026217,
+                    0.7354342700508718,
                 ],
                 [0.0, 0.0, 0.0, 1.0],
             ]
+        )
 
-            # 模拟检测结果
-            detection_result = {
-                "success": True,
-                "transform": transform,
-                "confidence": 0.95,
-            }
+        return {
+            "success": True,
+            "object_pose": object_transform.tolist(),
+            "confidence": 0.95,
+            "object_class": "battery",
+        }
 
-            logger.info("Detector: Detection completed")
-            self.send_to_main(
-                message_type=MessageType.DETECTION_COMPLETED, data=detection_result
-            )
+    def handle_message(self, message: Dict[str, Any]):
+        """处理消息"""
+        msg_type = message.get("type")
+        data = message.get("data", {})
+
+        if msg_type == MessageType.DETECT_OBJECT and self.state == SystemState.IDLE:
+            self.state = SystemState.DETECTING
+            self.image_path = data.get("image_path")
+            self.start_detection_time = time.time()
+
+    def update(self):
+        """更新逻辑"""
+        if self.state == SystemState.DETECTING:
+            # 检查是否有图像路径
+            if not hasattr(self, "image_path") or not self.image_path:
+                logger.error("未提供图像路径")
+                self.send_response(
+                    MessageType.DETECTION_COMPLETED,
+                    {"success": False, "error": "未提供图像路径"},
+                )
+                self.state = SystemState.IDLE
+                return
+
+            # 检查检测是否完成
+            if time.time() - self.start_detection_time >= self.detection_time:
+                logger.info("开始目标检测...")
+
+                try:
+                    result = self.detect_object(self.image_path)
+                    logger.info(f"检测完成，置信度: {result['confidence']}")
+
+                    self.send_response(MessageType.DETECTION_COMPLETED, result)
+
+                except Exception as e:
+                    logger.error(f"检测失败: {e}")
+                    self.send_response(
+                        MessageType.DETECTION_COMPLETED,
+                        {"success": False, "error": str(e)},
+                    )
+
+                self.state = SystemState.IDLE
 
 
 if __name__ == "__main__":
-    detector = DetectorSystem()
-    detector.run()
+    system = DetectorSystem()
+    system.run()

@@ -1,126 +1,179 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+"""
+简化的机器人主控制器
+"""
 
-import json
-import logging
-import socket
-import threading
 import time
-from enum import Enum
 from typing import Dict, Any
-import numpy as np
-
-from base import SystemState, MessageBroker, MessageType,  logger
+from base import MessageBroker, MessageType, logger
 
 
-class SimplifiedMainController:
-    """简化主控制器 - 只负责消息转发和任务流程控制"""
-    
+class RobotController:
+    """机器人主控制器 - 协调各子系统执行任务"""
+
     def __init__(self):
         self.broker = MessageBroker()
-        self.current_task_step = 0
+        self.current_step = 0
         self.task_running = False
-        
-        # 任务步骤定义
-        self.task_steps = [
-            {"step": "update_camera", "target": "mujoco", "message": MessageType.UPDATE_CAMERA},
-            {"step": "capture_images", "target": "blender", "message": MessageType.CAPTURE_IMAGES},
-            {"step": "detect_object", "target": "detector", "message": MessageType.BEGIN_DETECT}, 
-            {"step": "plan_motion", "target": "mujoco", "message": MessageType.PLAN_MOTION},
-            {"step": "execute_motion", "target": "joint_publisher", "message": MessageType.MOVE_TO_TARGET},
-            {"step": "execute_motion", "target": "joint_publisher", "message": MessageType.IDLE}
+
+        # 定义任务流程
+        self.task_sequence = [
+            {
+                "step": "update_camera",
+                "target": "mujoco",
+                "message": MessageType.UPDATE_CAMERA,
+            },
+            {
+                "step": "capture_images",
+                "target": "blender",
+                "message": MessageType.CAPTURE_IMAGES,
+            },
+            {
+                "step": "detect_object",
+                "target": "detector",
+                "message": MessageType.DETECT_OBJECT,
+            },
+            {
+                "step": "plan_motion",
+                "target": "joint_controller",
+                "message": MessageType.PLAN_MOTION,
+            },
+            {
+                "step": "execute_motion",
+                "target": "joint_controller",
+                "message": MessageType.EXECUTE_MOTION,
+            },
         ]
-        
-        logger.info("Simplified main controller initialized")
-        
+
+        # 步骤完成映射
+        self.step_completion_map = {
+            MessageType.CAMERA_UPDATED: 0,
+            MessageType.CAPTURE_COMPLETED: 1,
+            MessageType.DETECTION_COMPLETED: 2,
+            MessageType.PLAN_COMPLETED: 3,
+            MessageType.MOTION_COMPLETED: 4,
+        }
+
+        logger.info("机器人控制器已初始化")
+
     def start_task(self):
-        """启动任务"""
-        logger.info("Starting task sequence...")
+        """启动任务序列"""
+        logger.info("开始执行任务序列")
         self.task_running = True
-        self.current_task_step = 0
-        self.execute_next_step()
-        
-    def execute_next_step(self):
-        """执行下一个任务步骤"""
-        if self.current_task_step >= len(self.task_steps):
-            logger.info("Task sequence completed!")
+        self.current_step = 0
+        self.execute_current_step()
+
+    def execute_current_step(self):
+        """执行当前步骤"""
+        if self.current_step >= len(self.task_sequence):
+            logger.info("任务序列完成")
             self.task_running = False
-            self.current_task_step = 0
             return
-            
-        step = self.task_steps[self.current_task_step]
-        logger.info(f"Executing step {self.current_task_step + 1}: {step['step']}")
-        
-        if step["target"] == "all":
-            self.broker.broadcast_message(step["message"], {})
-        else:
-            self.broker.send_to_system(step["target"], step["message"], {})
-            
-    def handle_step_completion(self, sender: str, message_type: str, data: Dict[str, Any]):
+
+        step = self.task_sequence[self.current_step]
+        logger.info(f"执行步骤 {self.current_step + 1}: {step['step']}")
+
+        success = self.broker.send_message(
+            step["target"], step["message"], {"step": self.current_step}
+        )
+
+        if not success:
+            logger.error(f"步骤 {self.current_step + 1} 执行失败")
+            self.task_running = False
+
+    def handle_step_completion(self, message_type: str, data: Dict[str, Any]):
         """处理步骤完成消息"""
         if not self.task_running:
             return
-            
-        # 根据不同的完成消息推进任务
-        step_completion_map = {
-            MessageType.CAMERA_UPDATE_COMPLETED : 0,
-            MessageType.CAPTURE_COMPLETED: 1,
-            MessageType.DETECTION_COMPLETED: 2,
-        }
-        
-        expected_step = step_completion_map.get(message_type)
-        if expected_step is not None and expected_step == self.current_task_step:
-            logger.info(f"Step {self.current_task_step + 1} completed")
 
-            if message_type == MessageType.CAMERA_UPDATE_COMPLETED and data.get("success"):
-                self.broker.send_to_system(target_system="blender", message_type=MessageType.CAPTURE_IMAGES, data=data)
-            
-            if message_type == MessageType.CAPTURE_COMPLETED and data.get("success"):
-                self.broker.send_to_system(target_system="detector", message_type=MessageType.BEGIN_DETECT, data=data)
+        expected_step = self.step_completion_map.get(message_type)
+        if expected_step is None or expected_step != self.current_step:
+            logger.warning(f"意外的完成消息: {message_type} 在步骤 {self.current_step}")
+            return
 
-            if message_type == MessageType.DETECTION_COMPLETED and data.get("success"):
-                self.broker.send_to_system(target_system="mujoco", message_type=MessageType.PLAN_MOTION, data=data)
+        if not data.get("success", False):
+            logger.error(
+                f"步骤 {self.current_step + 1} 失败: {data.get('error', '未知错误')}"
+            )
+            self.task_running = False
+            return
 
-            self.current_task_step += 1
-            time.sleep(1.0)  # 短暂延时
-            self.execute_next_step()
-        else:
-            logger.warning(f"Unexpected completion message: sender: {sender},{message_type} at step {self.current_task_step}")
-            
-    def run(self):
-        """主运行循环"""
-        logger.info("Main controller running...")
-        self.start_task()
-        
-        while self.broker.is_running:
-            message = self.broker.listen_for_messages()
-            if message:
-                self.handle_message(message)
-            time.sleep(0.1)
-            
+        logger.info(f"步骤 {self.current_step + 1} 完成")
+
+        # 传递数据到下一步
+        self.pass_data_to_next_step(data)
+
+        # 进入下一步
+        self.current_step += 1
+        time.sleep(0.5)  # 短暂延时
+        self.execute_current_step()
+
+    def pass_data_to_next_step(self, data: Dict[str, Any]):
+        """将数据传递给下一步"""
+        if self.current_step + 1 >= len(self.task_sequence):
+            return
+
+        next_step = self.task_sequence[self.current_step + 1]
+
+        # 根据步骤类型传递特定数据
+        if next_step["step"] == "capture_images" and "transform_matrix" in data:
+            self.broker.send_message(
+                next_step["target"],
+                next_step["message"],
+                {"camera_transform": data["transform_matrix"]},
+            )
+        elif next_step["step"] == "detect_object" and "image_path" in data:
+            self.broker.send_message(
+                next_step["target"],
+                next_step["message"],
+                {"image_path": data["image_path"]},
+            )
+        elif next_step["step"] == "plan_motion" and "object_pose" in data:
+            self.broker.send_message(
+                next_step["target"],
+                next_step["message"],
+                {"target_pose": data["object_pose"]},
+            )
+
     def handle_message(self, message: Dict[str, Any]):
-        """处理收到的消息"""
+        """处理接收到的消息"""
         msg_type = message.get("type")
         sender = message.get("sender", "unknown")
         data = message.get("data", {})
-        
-        logger.debug(f"Received from {sender}: {msg_type}")
-        
-        # 处理不同类型的消息
-        if msg_type == "start_task":
+
+        logger.debug(f"收到来自 {sender} 的消息: {msg_type}")
+
+        if msg_type == MessageType.START_TASK:
             self.start_task()
-        elif msg_type == "emergency_stop":
-            logger.warning("Emergency stop received!")
-            self.broker.broadcast_message("emergency_stop", {})
+        elif msg_type in self.step_completion_map:
+            self.handle_step_completion(msg_type, data)
+        elif msg_type == MessageType.ERROR:
+            logger.error(f"来自 {sender} 的错误: {data.get('message', '未知错误')}")
             self.task_running = False
-        elif msg_type in [MessageType.CAMERA_UPDATE_COMPLETED, MessageType.CAPTURE_COMPLETED, MessageType.DETECTION_COMPLETED]:
-            self.handle_step_completion(sender, msg_type, data)
-        elif msg_type == "error":
-            logger.error(f"Error from {sender}: {data.get('message', 'Unknown error')}")
-            self.broker.broadcast_message("system_error", {"error_source": sender})
-        elif msg_type == "status_update":
-            logger.info(f"Status from {sender}: {data.get('status', 'Unknown')}")
+        else:
+            logger.debug(f"未处理的消息类型: {msg_type}")
+
+    def run(self):
+        """运行主控制循环"""
+        logger.info("机器人控制器开始运行")
+
+        # 自动启动任务
+        self.start_task()
+
+        try:
+            while self.broker.is_running:
+                message = self.broker.listen_for_messages()
+                if message:
+                    self.handle_message(message)
+                time.sleep(0.1)
+        except KeyboardInterrupt:
+            logger.info("收到中断信号，正在停止...")
+        finally:
+            self.broker.close()
+            logger.info("机器人控制器已停止")
 
 
 if __name__ == "__main__":
-     # 默认运行主控制器
-    controller = SimplifiedMainController()
+    controller = RobotController()
     controller.run()
