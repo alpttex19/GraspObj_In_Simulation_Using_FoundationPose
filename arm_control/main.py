@@ -149,7 +149,7 @@ def camera_capture_thread(model, data, camera_name, save_folder, is_running_flag
 # 主程序
 def main():
     # Load the model
-    model = mujoco.MjModel.from_xml_path("main.xml")
+    model = mujoco.MjModel.from_xml_path("jaka_description_mj/main.xml")
     data = mujoco.MjData(model)
 
     # 获取执行器名称
