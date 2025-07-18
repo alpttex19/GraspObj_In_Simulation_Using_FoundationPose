@@ -95,7 +95,7 @@ class MuJoCoSystem(SubSystemBase):
         return transform
 
     def convert_obj_pose2world(self, obj_pose_on_cam):
-        return obj_pose_on_cam
+        return self.drone_site_T.tolist()
 
     def update_joints(self, joint_commands: Dict[str, float]):
         """更新关节位置"""
