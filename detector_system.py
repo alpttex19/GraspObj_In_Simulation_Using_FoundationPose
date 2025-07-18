@@ -277,7 +277,7 @@ class DetectorSystem(SubSystemBase):
         self.debug_dir = debug_dir
         self.est_refine_iter = 5
         self.track_refine_iter = 2
-        self.debug_level = 1
+        self.debug_level = 2
 
         # 初始化FoundationPose检测器
         self.foundation_pose_detector = None
@@ -296,52 +296,22 @@ class DetectorSystem(SubSystemBase):
     def _load_image_data(self, image_path: str) -> Dict[str, Any]:
         """加载图像数据"""
         try:
-            # 这里需要根据实际的数据格式进行调整
-            # 假设image_path是一个目录，包含RGB图像、深度图像等
+            reader = YcbineoatReader(
+                video_dir=image_path, shorter_side=None, zfar=np.inf
+            )
 
-            if os.path.isfile(image_path):
-                # 如果是单个图像文件
-                rgb_image = cv2.imread(image_path)
-                if rgb_image is None:
-                    raise ValueError(f"无法加载图像: {image_path}")
-                rgb_image = cv2.cvtColor(rgb_image, cv2.COLOR_BGR2RGB)
+            # 获取第一帧数据
+            rgb_image = reader.get_color(0)
+            depth_image = reader.get_depth(0)
+            camera_matrix = reader.K
+            mask = reader.get_mask(0).astype(bool)
 
-                # 创建模拟深度图和相机参数
-                h, w = rgb_image.shape[:2]
-                depth_image = np.ones((h, w), dtype=np.float32) * 0.5  # 模拟深度
-                camera_matrix = np.array(
-                    [[800, 0, w / 2], [0, 800, h / 2], [0, 0, 1]], dtype=np.float32
-                )
-
-                return {
-                    "rgb": rgb_image,
-                    "depth": depth_image,
-                    "camera_matrix": camera_matrix,
-                    "mask": None,
-                }
-
-            elif os.path.isdir(image_path):
-                # 如果是目录，尝试加载多个文件
-                # 这里需要根据实际的文件结构进行调整
-                reader = YcbineoatReader(
-                    video_dir=image_path, shorter_side=None, zfar=np.inf
-                )
-
-                # 获取第一帧数据
-                rgb_image = reader.get_color(0)
-                depth_image = reader.get_depth(0)
-                camera_matrix = reader.K
-                mask = reader.get_mask(0) if hasattr(reader, "get_mask") else None
-
-                return {
-                    "rgb": rgb_image,
-                    "depth": depth_image,
-                    "camera_matrix": camera_matrix,
-                    "mask": mask,
-                }
-
-            else:
-                raise ValueError(f"无效的图像路径: {image_path}")
+            return {
+                "rgb": rgb_image,
+                "depth": depth_image,
+                "camera_matrix": camera_matrix,
+                "mask": mask,
+            }
 
         except Exception as e:
             logger.error(f"加载图像数据失败: {e}")
@@ -353,42 +323,18 @@ class DetectorSystem(SubSystemBase):
             # 加载图像数据
             image_data = self._load_image_data(image_path)
 
-            if (
-                self.foundation_pose_detector
-                and self.foundation_pose_detector.initialized
-            ):
-                # 使用FoundationPose进行检测
-                result = self.foundation_pose_detector.detect_pose(
-                    rgb_image=image_data["rgb"],
-                    depth_image=image_data["depth"],
-                    camera_matrix=image_data["camera_matrix"],
-                    mask=image_data["mask"],
-                    est_refine_iter=self.est_refine_iter,
-                    track_refine_iter=self.track_refine_iter,
-                )
+            # 使用FoundationPose进行检测
+            result = self.foundation_pose_detector.detect_pose(
+                rgb_image=image_data["rgb"],
+                depth_image=image_data["depth"],
+                camera_matrix=image_data["camera_matrix"],
+                mask=image_data["mask"],
+                est_refine_iter=self.est_refine_iter,
+                track_refine_iter=self.track_refine_iter,
+            )
+            logger.info(f"检测结果: {result}")
 
-                return result
-
-            else:
-                # 如果FoundationPose不可用，使用模拟检测
-                logger.warning("FoundationPose不可用，使用模拟检测")
-                time.sleep(2.0)  # 模拟检测时间
-
-                object_transform = np.array(
-                    [
-                        [1, 0, 0, -0.20],
-                        [0, 1.0, 0, 0.67],
-                        [0, 0, 1, 0.74],
-                        [0.0, 0.0, 0.0, 1.0],
-                    ]
-                )
-
-                return {
-                    "success": True,
-                    "obj_pose_on_cam": object_transform.tolist(),
-                    "confidence": 0.95,
-                    "object_class": "battery",
-                }
+            return result
 
         except Exception as e:
             logger.error(f"检测失败: {e}")
@@ -402,6 +348,7 @@ class DetectorSystem(SubSystemBase):
         if msg_type == MessageType.DETECT_OBJECT and self.state == SystemState.IDLE:
             self.state = SystemState.DETECTING
             self.image_path = data.get("image_path")
+            self.image_path = os.path.join("./arm_control", self.image_path)
             self.start_detection_time = time.time()
 
             # 更新检测参数
@@ -475,7 +422,7 @@ if __name__ == "__main__":
     parser.add_argument(
         "--mesh_file",
         type=str,
-        default="./demo_data/drone_picture_2/mesh/planex3.obj",
+        default="./drone_mesh/plane_h.obj",
         help="3D模型文件路径",
     )
     parser.add_argument("--debug_dir", type=str, default="./debug", help="调试输出目录")

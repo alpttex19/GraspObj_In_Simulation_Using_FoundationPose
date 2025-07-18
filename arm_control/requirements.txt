@@ -1,0 +1,5 @@
+pip install mujoco==3.3.4
+pip install blenderproc==2.8.0
+pip install casadi==3.6.7
+pip install opencv-python==4.5.5.64
+conda install -y -c conda-forge pinocchio==3.2.0

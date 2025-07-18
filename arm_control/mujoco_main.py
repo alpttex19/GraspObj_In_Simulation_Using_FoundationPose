@@ -4,6 +4,7 @@
 简化的MuJoCo系统
 """
 
+from scipy.spatial import transform
 import mujoco
 import mujoco.viewer
 import numpy as np
@@ -95,7 +96,14 @@ class MuJoCoSystem(SubSystemBase):
         return transform
 
     def convert_obj_pose2world(self, obj_pose_on_cam):
-        return self.drone_site_T.tolist()
+        logger.info(f"转换物体姿态: {obj_pose_on_cam}")
+        obj_pose_on_cam = np.array(obj_pose_on_cam).reshape(4, 4)
+        camera_pose_on_world = self.get_camera_transform()
+        drone_on_wolrd = self.drone_site_T
+        transform_matrix = np.eye(4)
+        transform_matrix = obj_pose_on_cam.T @ camera_pose_on_world.T @ drone_on_wolrd
+        obj_pose_on_world = camera_pose_on_world @ obj_pose_on_cam @ transform_matrix
+        return drone_on_wolrd.tolist(), obj_pose_on_world.tolist()
 
     def update_joints(self, joint_commands: Dict[str, float]):
         """更新关节位置"""
@@ -140,7 +148,7 @@ class MuJoCoSystem(SubSystemBase):
         elif self.state == SystemState.CONVERTING_OBJ_POSE:
             if self.obj_pose_on_cam:
                 obj_pose_on_cam = self.obj_pose_on_cam["obj_pose_on_cam"]
-                obj_pose_on_wolrd = self.convert_obj_pose2world(obj_pose_on_cam)
+                obj_pose_on_wolrd, _ = self.convert_obj_pose2world(obj_pose_on_cam)
                 response_data = {"success": True, "object_pose": obj_pose_on_wolrd}
                 self.send_response(MessageType.CONVERT_COMPLETED, response_data)
                 self.state = SystemState.IDLE
