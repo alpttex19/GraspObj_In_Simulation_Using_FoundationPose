@@ -60,7 +60,7 @@
 		<site name="xaxis" fromto="0 0 0 1 0 0" size=".005" type="capsule" rgba="1 0 0 .25" group="3"/>
 		<site name="yaxis" fromto="0 0 0 0 1 0" size=".005" type="capsule" rgba="0 1 0 .25" group="3"/>
 		<!-- ======= fr3 ======= -->
-		<body name="arm_pose" pos="0.2 0.55 0.517" euler="0 0 0">
+		<body name="arm_pose" pos="0.35 0.55 0.517" euler="0 0 0">
 			<include file="mjcf/fr3/fr3.xml"/>
 		</body>
 		<!-- 无人机 -->
@@ -68,6 +68,7 @@
 		<!-- <body name="drone" pos="0.054 0.255 0.548" euler="0 0 0"> -->
 		<!-- <body name="drone" pos="0.28 0.25 0.548" euler="0 0 0"> -->
 		<body name="drone" pos="-0.3 0.7 0.685" euler="0 0 0">
+			<site name="drone_site" pos='0.08 0 0.04' quat="1 0 0 0" size='0.01' type='sphere'/>
 			<inertial pos="0.04 0 -0.01" mass="0.1" diaginertia="0.01 0.01 0.01"/>
 			<!-- <include file="drone_dependencies.xml"/>  -->
 			<joint type="free" damping="0"/>

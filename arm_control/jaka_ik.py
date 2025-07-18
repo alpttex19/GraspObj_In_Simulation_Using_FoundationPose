@@ -163,7 +163,7 @@ class IKCore:
         ),
         mesh_dir: str = osp.join(osp.dirname(__file__), "jaka_description"),
         target_frame_name="end_effector",
-        it_max=2000,
+        it_max=4000,
         eps=1e-3,
         dt=1e-1,
         damp=1e-12,
@@ -185,7 +185,7 @@ class IKCore:
         self.joint_limits = np.array(
             [
                 [-np.pi, np.pi],
-                [-np.pi, np.pi],
+                [-np.pi / 2, np.pi],
                 [-np.pi, np.pi],
                 [-np.pi, np.pi],
                 [-np.pi, np.pi],
@@ -312,19 +312,18 @@ class IKCore:
 
             # 限制速度大小
             v_norm = np.linalg.norm(v)
-            if v_norm > 1.0:
+            if v_norm > 10.0:
                 v = v / v_norm
 
             # 更新关节角度
             self.q = pin.integrate(self.robot.model, self.q, v * self.DT)
 
             # 应用关节限制
-            if hasattr(self, "joint_limits") and self.joint_limits is not None:
-                self.q[: self.n_joints] = np.clip(
-                    self.q[: self.n_joints],
-                    self.joint_limits[:, 0],
-                    self.joint_limits[:, 1],
-                )
+            self.q[: self.n_joints] = np.clip(
+                self.q[: self.n_joints],
+                self.joint_limits[:, 0],
+                self.joint_limits[:, 1],
+            )
 
             # 检查停滞
             error_history.append(err_norm)
@@ -493,19 +492,9 @@ def test_ik():
     ik_solver = IKCore()
     object_transform = np.array(
         [
-            [
-                0.9999999517026217,
-                2.5686209853062005e-24,
-                -0.00031079696630263986,
-                -0.25001554757930644,
-            ],
-            [1.6870530259632113e-24, 1.0, 1.369277821600483e-20, 0.7],
-            [
-                0.00031079696630263986,
-                -1.3692778079010502e-20,
-                0.9999999517026217,
-                0.7354342700508718,
-            ],
+            [1, 0, 0, -0.22],
+            [0, 1.0, 0, 0.65],
+            [0, 0, 1, 0.77],
             [0.0, 0.0, 0.0, 1.0],
         ]
     )

@@ -53,6 +53,9 @@ class MessageType:
     DETECT_OBJECT = "detect_object"
     DETECTION_COMPLETED = "detection_completed"
 
+    CONVERT_OBJ_POSE = "convert_object_pose"
+    CONVERT_COMPLETED = "convert_completed"
+
     # 运动规划和执行
     PLAN_MOTION = "plan_motion"
     PLAN_COMPLETED = "plan_completed"
@@ -67,6 +70,7 @@ class SystemState(Enum):
     UPDATING_CAMERA = "updating_camera"
     CAPTURING_IMAGES = "capturing_images"
     DETECTING = "detecting"
+    CONVERTING_OBJ_POSE = "converting_obj_pose"
     PLANNING_MOTION = "planning_motion"
     EXECUTING_MOTION = "executing_motion"
     ERROR = "error"

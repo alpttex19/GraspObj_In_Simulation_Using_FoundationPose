@@ -37,23 +37,27 @@ class JointControllerSystem(SubSystemBase):
         # 从原有的逆运动学求解器导入（简化版）
         try:
             from jaka_ik import IKCore
+            from robot_manager import CasadiRobotManager
 
             self.ik_solver = IKCore()
+            self.casadi_ik_solver = CasadiRobotManager()
         except ImportError:
             logger.warning("逆运动学求解器未找到，使用模拟结果")
             self.ik_solver = None
+            self.casadi_ik_solver = None
 
         logger.info("关节控制系统已初始化")
 
     def solve_inverse_kinematics(self, target_pose):
         """求解逆运动学"""
-        if self.ik_solver:
+        if self.casadi_ik_solver:
             while True:
                 pos = np.array(target_pose)[:3, 3]
                 rot = np.array(target_pose)[:3, :3]
-                q_solved, success, error = self.ik_solver.solve_ik(pos=pos, rot=rot)
+                logger.error(f"pos:{pos}, rot:{rot}")
+                q_solved, error = self.casadi_ik_solver.ik(pos=pos, rot=rot)
 
-                if success:
+                if error < 1e-3:
                     return {
                         name: float(q_solved[i])
                         for i, name in enumerate(self.joint_names)
@@ -130,7 +134,7 @@ class JointControllerSystem(SubSystemBase):
                 )
                 self.send_trajectory_to_mujoco(trajectory)
                 self.current_position = self.approach_target_joints
-                time.sleep(2)
+                time.sleep(3)
 
             elif phase_name == "grasp_object":
                 # 执行抓取序列
@@ -215,10 +219,14 @@ class JointControllerSystem(SubSystemBase):
             self.approach_target_joints = self.solve_inverse_kinematics(
                 self.approach_target_pose
             )
+            logger.error(f"self.approach_target_joints:{self.approach_target_joints}")
             if "deliver_target" in SEQUENCE_CONFIG:
                 delivery_target_pose = SEQUENCE_CONFIG["deliver_target"]
                 self.delivery_target_joints = self.solve_inverse_kinematics(
                     delivery_target_pose
+                )
+                logger.error(
+                    f"self.delivery_target_joints:{self.delivery_target_joints}"
                 )
             self.send_response(MessageType.PLAN_COMPLETED, {"success": True})
             # 规划完成，开始执行
